@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Exam 4 – Business Statistics Resources</title>
+<title>2341 Exam 4 Guide – Business Statistics Resources</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -131,9 +131,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent">
+<body class="floating nav-fixed">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -168,14 +169,74 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Topics</h2>
+   
+  <ul>
+  <li><a href="#exam-4" id="toc-exam-4" class="nav-link active" data-scroll-target="#exam-4">Exam 4</a>
+  <ul>
+  <li><a href="#mean-σ-known" id="toc-mean-σ-known" class="nav-link" data-scroll-target="#mean-σ-known">1. Mean (σ Known)</a>
+  <ul class="collapse">
+  <li><a href="#formula" id="toc-formula" class="nav-link" data-scroll-target="#formula">Formula</a></li>
+  <li><a href="#r-workflow" id="toc-r-workflow" class="nav-link" data-scroll-target="#r-workflow">R Workflow</a></li>
+  <li><a href="#what-to-look-for" id="toc-what-to-look-for" class="nav-link" data-scroll-target="#what-to-look-for">What to Look For</a></li>
+  </ul></li>
+  <li><a href="#mean-σ-unknown" id="toc-mean-σ-unknown" class="nav-link" data-scroll-target="#mean-σ-unknown">2. Mean (σ Unknown)</a>
+  <ul class="collapse">
+  <li><a href="#formula-1" id="toc-formula-1" class="nav-link" data-scroll-target="#formula-1">Formula</a></li>
+  <li><a href="#r-workflow-1" id="toc-r-workflow-1" class="nav-link" data-scroll-target="#r-workflow-1">R Workflow</a></li>
+  <li><a href="#what-to-look-for-1" id="toc-what-to-look-for-1" class="nav-link" data-scroll-target="#what-to-look-for-1">What to Look For</a></li>
+  </ul></li>
+  <li><a href="#population-proportion" id="toc-population-proportion" class="nav-link" data-scroll-target="#population-proportion">3. Population Proportion</a>
+  <ul class="collapse">
+  <li><a href="#formula-2" id="toc-formula-2" class="nav-link" data-scroll-target="#formula-2">Formula</a></li>
+  <li><a href="#r-workflow-2" id="toc-r-workflow-2" class="nav-link" data-scroll-target="#r-workflow-2">R Workflow</a></li>
+  <li><a href="#condition-check" id="toc-condition-check" class="nav-link" data-scroll-target="#condition-check">Condition Check</a></li>
+  <li><a href="#what-to-look-for-2" id="toc-what-to-look-for-2" class="nav-link" data-scroll-target="#what-to-look-for-2">What to Look For</a></li>
+  </ul></li>
+  <li><a href="#variance-standard-deviation" id="toc-variance-standard-deviation" class="nav-link" data-scroll-target="#variance-standard-deviation">4. Variance / Standard Deviation</a>
+  <ul class="collapse">
+  <li><a href="#formula-3" id="toc-formula-3" class="nav-link" data-scroll-target="#formula-3">Formula</a></li>
+  <li><a href="#r-workflow-3" id="toc-r-workflow-3" class="nav-link" data-scroll-target="#r-workflow-3">R Workflow</a></li>
+  <li><a href="#what-to-look-for-3" id="toc-what-to-look-for-3" class="nav-link" data-scroll-target="#what-to-look-for-3">What to Look For</a></li>
+  </ul></li>
+  <li><a href="#x-bar-chart-μ-and-σ-known" id="toc-x-bar-chart-μ-and-σ-known" class="nav-link" data-scroll-target="#x-bar-chart-μ-and-σ-known">5. X-bar Chart (μ and σ Known)</a>
+  <ul class="collapse">
+  <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas">Formulas</a></li>
+  <li><a href="#r-workflow-4" id="toc-r-workflow-4" class="nav-link" data-scroll-target="#r-workflow-4">R Workflow</a></li>
+  <li><a href="#check-sample-means" id="toc-check-sample-means" class="nav-link" data-scroll-target="#check-sample-means">Check Sample Means</a></li>
+  </ul></li>
+  <li><a href="#x-bar-and-r-charts-σ-unknown" id="toc-x-bar-and-r-charts-σ-unknown" class="nav-link" data-scroll-target="#x-bar-and-r-charts-σ-unknown">6. X-bar and R Charts (σ Unknown)</a>
+  <ul class="collapse">
+  <li><a href="#r-workflow-5" id="toc-r-workflow-5" class="nav-link" data-scroll-target="#r-workflow-5">R Workflow</a>
+  <ul class="collapse">
+  <li><a href="#step-1-enter-data" id="toc-step-1-enter-data" class="nav-link" data-scroll-target="#step-1-enter-data">Step 1: Enter Data</a></li>
+  <li><a href="#step-2-compute-statistics" id="toc-step-2-compute-statistics" class="nav-link" data-scroll-target="#step-2-compute-statistics">Step 2: Compute Statistics</a></li>
+  <li><a href="#step-3-get-constants-from-table-in-your-notes" id="toc-step-3-get-constants-from-table-in-your-notes" class="nav-link" data-scroll-target="#step-3-get-constants-from-table-in-your-notes">Step 3: Get Constants (from table in your notes)</a></li>
+  <li><a href="#step-4-compute-limits" id="toc-step-4-compute-limits" class="nav-link" data-scroll-target="#step-4-compute-limits">Step 4: Compute Limits</a></li>
+  <li><a href="#step-5-check-control" id="toc-step-5-check-control" class="nav-link" data-scroll-target="#step-5-check-control">Step 5: Check Control</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#p-chart" id="toc-p-chart" class="nav-link" data-scroll-target="#p-chart">7. p-Chart</a>
+  <ul class="collapse">
+  <li><a href="#case-1-p-known" id="toc-case-1-p-known" class="nav-link" data-scroll-target="#case-1-p-known">Case 1: p Known</a></li>
+  <li><a href="#case-2-p-unknown" id="toc-case-2-p-unknown" class="nav-link" data-scroll-target="#case-2-p-unknown">Case 2: p Unknown</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Exam 4</h1>
+<h1 class="title">2341 Exam 4 Guide</h1>
 </div>
 
 

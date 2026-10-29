@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>exam3 – Business Statistics Resources</title>
+<title>Exam 3 Study Guide – Business Statistics Resources</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -131,9 +131,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed fullcontent">
+<body class="floating nav-fixed">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -168,14 +169,66 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Topics</h2>
+   
+  <ul>
+  <li><a href="#how-to-use-this-guide" id="toc-how-to-use-this-guide" class="nav-link active" data-scroll-target="#how-to-use-this-guide">How to use this guide</a>
+  <ul class="collapse">
+  <li><a href="#helpful-r-functions" id="toc-helpful-r-functions" class="nav-link" data-scroll-target="#helpful-r-functions">Helpful R functions</a></li>
+  <li><a href="#recognizing-the-problem" id="toc-recognizing-the-problem" class="nav-link" data-scroll-target="#recognizing-the-problem">Recognizing the problem</a></li>
+  <li><a href="#checklist" id="toc-checklist" class="nav-link" data-scroll-target="#checklist">Checklist</a></li>
+  </ul></li>
+  <li><a href="#uniform-distribution" id="toc-uniform-distribution" class="nav-link" data-scroll-target="#uniform-distribution">Uniform Distribution</a>
+  <ul class="collapse">
+  <li><a href="#identifying-the-distribution" id="toc-identifying-the-distribution" class="nav-link" data-scroll-target="#identifying-the-distribution">Identifying the distribution</a></li>
+  <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas">Formulas</a></li>
+  <li><a href="#example-waiting-time" id="toc-example-waiting-time" class="nav-link" data-scroll-target="#example-waiting-time">Example: waiting time</a></li>
+  </ul></li>
+  <li><a href="#normal-distribution-individual-observations" id="toc-normal-distribution-individual-observations" class="nav-link" data-scroll-target="#normal-distribution-individual-observations">Normal Distribution: Individual Observations</a>
+  <ul class="collapse">
+  <li><a href="#recognizing-a-normal-probability-question" id="toc-recognizing-a-normal-probability-question" class="nav-link" data-scroll-target="#recognizing-a-normal-probability-question">Recognizing a normal probability question</a></li>
+  <li><a href="#standardizing-with-a-z-score" id="toc-standardizing-with-a-z-score" class="nav-link" data-scroll-target="#standardizing-with-a-z-score">Standardizing with a z-score</a></li>
+  <li><a href="#left-tail-right-tail-and-between-values-probabilities" id="toc-left-tail-right-tail-and-between-values-probabilities" class="nav-link" data-scroll-target="#left-tail-right-tail-and-between-values-probabilities">Left-tail, right-tail, and between-values probabilities</a></li>
+  <li><a href="#finding-a-cutoff-from-a-percentile" id="toc-finding-a-cutoff-from-a-percentile" class="nav-link" data-scroll-target="#finding-a-cutoff-from-a-percentile">Finding a cutoff from a percentile</a></li>
+  <li><a href="#solving-for-the-standard-deviation" id="toc-solving-for-the-standard-deviation" class="nav-link" data-scroll-target="#solving-for-the-standard-deviation">Solving for the standard deviation</a></li>
+  </ul></li>
+  <li><a href="#graphs-of-normal-distributions" id="toc-graphs-of-normal-distributions" class="nav-link" data-scroll-target="#graphs-of-normal-distributions">Graphs of Normal Distributions</a>
+  <ul class="collapse">
+  <li><a href="#what-the-mean-and-standard-deviation-tell-us" id="toc-what-the-mean-and-standard-deviation-tell-us" class="nav-link" data-scroll-target="#what-the-mean-and-standard-deviation-tell-us">What the mean and standard deviation tell us</a></li>
+  <li><a href="#visual-example-1-same-mean-different-standard-deviations" id="toc-visual-example-1-same-mean-different-standard-deviations" class="nav-link" data-scroll-target="#visual-example-1-same-mean-different-standard-deviations">Visual example 1: Same mean, different standard deviations</a></li>
+  <li><a href="#visual-example-2-different-means-same-standard-deviation" id="toc-visual-example-2-different-means-same-standard-deviation" class="nav-link" data-scroll-target="#visual-example-2-different-means-same-standard-deviation">Visual example 2: Different means, same standard deviation</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul></li>
+  <li><a href="#empirical-rule" id="toc-empirical-rule" class="nav-link" data-scroll-target="#empirical-rule">Empirical Rule</a>
+  <ul class="collapse">
+  <li><a href="#approximate-areas-in-a-normal-distribution" id="toc-approximate-areas-in-a-normal-distribution" class="nav-link" data-scroll-target="#approximate-areas-in-a-normal-distribution">Approximate areas in a normal distribution</a></li>
+  <li><a href="#visual-example-reading-the-standard-deviation-labels" id="toc-visual-example-reading-the-standard-deviation-labels" class="nav-link" data-scroll-target="#visual-example-reading-the-standard-deviation-labels">Visual example: Reading the standard-deviation labels</a></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
+  <li><a href="#example-locate-an-observation-on-a-normal-curve" id="toc-example-locate-an-observation-on-a-normal-curve" class="nav-link" data-scroll-target="#example-locate-an-observation-on-a-normal-curve">Example: Locate an observation on a normal curve</a></li>
+  </ul></li>
+  <li><a href="#sampling-distribution-of-the-sample-mean" id="toc-sampling-distribution-of-the-sample-mean" class="nav-link" data-scroll-target="#sampling-distribution-of-the-sample-mean">Sampling Distribution of the Sample Mean</a>
+  <ul class="collapse">
+  <li><a href="#recognizing-a-sample-mean-question" id="toc-recognizing-a-sample-mean-question" class="nav-link" data-scroll-target="#recognizing-a-sample-mean-question">Recognizing a sample-mean question</a></li>
+  <li><a href="#example-a-sample-average" id="toc-example-a-sample-average" class="nav-link" data-scroll-target="#example-a-sample-average">Example: a sample average</a></li>
+  <li><a href="#if-the-population-variance-is-given" id="toc-if-the-population-variance-is-given" class="nav-link" data-scroll-target="#if-the-population-variance-is-given">If the population variance is given</a></li>
+  <li><a href="#within-or-farther-than-a-distance-from-the-mean" id="toc-within-or-farther-than-a-distance-from-the-mean" class="nav-link" data-scroll-target="#within-or-farther-than-a-distance-from-the-mean">Within or farther than a distance from the mean</a></li>
+  <li><a href="#individual-observation-or-sample-mean" id="toc-individual-observation-or-sample-mean" class="nav-link" data-scroll-target="#individual-observation-or-sample-mean">Individual observation or sample mean?</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">exam3</h1>
+<h1 class="title">Exam 3 Study Guide</h1>
 </div>
 
 
@@ -192,229 +245,636 @@ window.Quarto = {
 </header>
 
 
-<section id="additional-helpful-functions" class="level2">
-<h2 class="anchored" data-anchor-id="additional-helpful-functions">Additional Helpful Functions</h2>
-<ul>
-<li><p><code>janitor::round_half_up(calculation, round)</code></p></li>
-<li><p><code>round(calculation, digits = round)</code></p></li>
-</ul>
+<section id="how-to-use-this-guide" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use-this-guide">How to use this guide</h2>
+<p>For each topic, identify what the question is asking, write the appropriate formula, substitute the given information, and check the answer using R. All probability calculations should produce values between 0 and 1.</p>
+<section id="helpful-r-functions" class="level3">
+<h3 class="anchored" data-anchor-id="helpful-r-functions">Helpful R functions</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>R code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Save a number</td>
+<td><code>mu &lt;- 50</code></td>
+<td>Store the mean for later calculations</td>
+</tr>
+<tr class="even">
+<td>Square root</td>
+<td><code>sqrt(16)</code></td>
+<td>Returns 4</td>
+</tr>
+<tr class="odd">
+<td>Round</td>
+<td><code>round(3.14159, 2)</code></td>
+<td>Returns 3.14 (R’s default ties-to-even rule; does NOT match the book)</td>
+</tr>
+<tr class="even">
+<td>Round halves upward</td>
+<td><code>janitor::round_half_up(2.345, 2)</code></td>
+<td>Returns 2.35</td>
+</tr>
+<tr class="odd">
+<td>Normal left-tail probability</td>
+<td><code>pnorm(x, mean, sd)</code></td>
+<td>Area to the left of x</td>
+</tr>
+<tr class="even">
+<td>Normal right-tail probability</td>
+<td><code>pnorm(x, mean, sd, lower.tail = FALSE)</code></td>
+<td>Area to the right of x</td>
+</tr>
+<tr class="odd">
+<td>Normal percentile</td>
+<td><code>qnorm(p, mean, sd)</code></td>
+<td>Value with proportion p to its left</td>
+</tr>
+<tr class="even">
+<td>Normal curve height</td>
+<td><code>dnorm(x, mean, sd)</code></td>
+<td>Density (NOT a probability at a point)</td>
+</tr>
+</tbody>
+</table>
+<p>R uses <code>*</code> for multiplication, <code>^</code> for powers, and parentheses to control the order of operations. Assign values before using their names. All code blocks below can be run independently.</p>
+</section>
+<section id="recognizing-the-problem" class="level3">
+<h3 class="anchored" data-anchor-id="recognizing-the-problem">Recognizing the problem</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clue</th>
+<th>Method</th>
+<th>Key R function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Continuous values equally likely between a minimum and maximum</td>
+<td>Continuous uniform distribution</td>
+<td><code>punif()</code>, <code>qunif()</code></td>
+</tr>
+<tr class="even">
+<td>A normally distributed <strong>individual observation</strong></td>
+<td>Normal distribution, using <span class="math inline">\(\sigma\)</span></td>
+<td><code>pnorm()</code>, <code>qnorm()</code></td>
+</tr>
+<tr class="odd">
+<td>Compare bell curves’ centers or widths</td>
+<td>Mean and standard deviation</td>
+<td><code>curve(dnorm(...))</code></td>
+</tr>
+<tr class="even">
+<td>Estimate percentages within 1, 2, or 3 SD of the mean</td>
+<td>Empirical rule</td>
+<td><code>pnorm()</code> to verify</td>
+</tr>
+<tr class="odd">
+<td>Average of a random sample of size <span class="math inline">\(n\)</span></td>
+<td>Sampling distribution of <span class="math inline">\(\bar X\)</span>, using <span class="math inline">\(\sigma/\sqrt n\)</span></td>
+<td><code>pnorm()</code> with <code>sd = se</code></td>
+</tr>
+<tr class="even">
+<td>Find a cutoff given a percentage below it</td>
+<td>Inverse normal / percentile</td>
+<td><code>qnorm()</code></td>
+</tr>
+<tr class="odd">
+<td>Within a specified distance of the mean</td>
+<td>Probability between two cutoffs</td>
+<td>Subtract two <code>pnorm()</code> values</td>
+</tr>
+<tr class="even">
+<td>More than a specified distance from the mean</td>
+<td>Probability in both tails</td>
+<td><code>1 -</code> the between-cutoffs probability</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="checklist" class="level3">
+<h3 class="anchored" data-anchor-id="checklist">Checklist</h3>
+<ol type="1">
+<li>Identify whether the question concerns a uniform variable, a single normal observation, a graph, the empirical rule, or a sample mean.</li>
+<li>Record the information provided: mean, standard deviation or variance, sample size, cutoff(s), and requested probability.</li>
+<li>Sketch or mentally identify the region: left, right, between, or both tails.</li>
+<li>Write the formula and substitute the values before calculating.</li>
+<li>For a sample mean, calculate the standard error before finding a probability.</li>
+<li>Use <code>pnorm()</code> for probability and <code>qnorm()</code> for a cutoff or percentile.</li>
+<li>Check that probabilities are between 0 and 1, the standard deviation is positive, and the answer makes sense relative to the mean.</li>
+</ol>
+</section>
 </section>
 <section id="uniform-distribution" class="level2">
 <h2 class="anchored" data-anchor-id="uniform-distribution">Uniform Distribution</h2>
-<section id="identification" class="level3">
-<h3 class="anchored" data-anchor-id="identification">Identification</h3>
-<p>Problem gives:</p>
-<ul>
-<li><p>the variable is uniformly distributed</p></li>
-<li><p>values lie between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span></p></li>
-<li><p>every value in the interval is equally likely</p></li>
-</ul>
+<section id="identifying-the-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="identifying-the-distribution">Identifying the distribution</h3>
+<p>A <strong>continuous uniform distribution</strong> describes a variable that can take any value between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, with equal probability density throughout that interval. The total area under its flat density curve is 1. Here, <span class="math inline">\(a\)</span> is the minimum and <span class="math inline">\(b\)</span> is the maximum, with <span class="math inline">\(a&lt;b\)</span>.</p>
+<p>The probability of an interval is its length divided by the full interval length. Endpoints do not affect probabilities for a continuous distribution.</p>
 </section>
-<section id="key-formulas" class="level3">
-<h3 class="anchored" data-anchor-id="key-formulas">Key formulas</h3>
-<p>Mean:</p>
-<p><span class="math display">\[
-\mu = \frac{a+b}{2}
-\]</span></p>
-<p>Standard deviation</p>
-<p><span class="math display">\[
-\sigma = \sqrt{\frac{(b-a)^2}{12}}
-\]</span></p>
-<p>Probability to the right of a cutoff:</p>
-<p><span class="math display">\[
-P(X &gt; x) = \frac{b-x}{b-a}
-\]</span></p>
-<p>Probability to the left of a cutoff:</p>
-<p><span class="math display">\[
-P(X &lt; x) = \frac{x-a}{b-a}
-\]</span></p>
-</section>
-<section id="example-script" class="level3">
-<h3 class="anchored" data-anchor-id="example-script">Example script</h3>
+<section id="formulas" class="level3">
+<h3 class="anchored" data-anchor-id="formulas">Formulas</h3>
+<p>Mean (midpoint):</p>
+<p><span class="math display">\[\mu=\frac{a+b}{2}\]</span></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mean and standard deviation</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> (a <span class="sc">+</span> b) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((b <span class="sc">-</span> a)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">12</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># probability greater than x</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>(b <span class="sc">-</span> x) <span class="sc">/</span> (b <span class="sc">-</span> a)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># probability less than x</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>(x <span class="sc">-</span> a) <span class="sc">/</span> (b <span class="sc">-</span> a)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> (a <span class="sc">+</span> b) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>mu</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Variance and standard deviation:</p>
+<p><span class="math display">\[\sigma^2=\frac{(b-a)^2}{12},\qquad \sigma=\frac{b-a}{\sqrt{12}}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>variance <span class="ot">&lt;-</span> (b <span class="sc">-</span> a)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">12</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>variance</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((b <span class="sc">-</span> a)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">12</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>sigma</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For a cutoff <span class="math inline">\(x\)</span> between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
+<p><span class="math display">\[P(X&lt;x)=\frac{x-a}{b-a},\qquad P(X&gt;x)=\frac{b-x}{b-a}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>(x <span class="sc">-</span> a) <span class="sc">/</span> (b <span class="sc">-</span> a)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>(b <span class="sc">-</span> x) <span class="sc">/</span> (b <span class="sc">-</span> a)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For two cutoffs within the interval:</p>
+<p><span class="math display">\[P(c&lt;X&lt;d)=\frac{d-c}{b-a}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>(d <span class="sc">-</span> c) <span class="sc">/</span> (b <span class="sc">-</span> a)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-</section>
-<section id="normal-distribution-with-a-single-raw-score" class="level2">
-<h2 class="anchored" data-anchor-id="normal-distribution-with-a-single-raw-score">Normal distribution with a single raw score</h2>
-<section id="identification-1" class="level3">
-<h3 class="anchored" data-anchor-id="identification-1">Identification</h3>
-<p>Problem gives:</p>
-<ul>
-<li><p>a mean and standard deviation</p></li>
-<li><p>says that the variable is normally distributed</p></li>
-<li><p>asks about a randomly selected observation</p></li>
-<li><p>uses <span class="math inline">\(X\)</span> rather than <span class="math inline">\(\bar{x}\)</span></p></li>
-</ul>
-</section>
-<section id="key-formulas-1" class="level3">
-<h3 class="anchored" data-anchor-id="key-formulas-1">Key formulas</h3>
-<p>For a value between two numbers:</p>
-<p><span class="math display">\[
-P(a &lt; X &lt; b)
-\]</span></p>
-<p>Standardizing:</p>
-<p><span class="math display">\[
-P(a &lt; X &lt; b)
-\]</span></p>
-<p>For a value above a cutoff:</p>
-<p><span class="math display">\[
-P(X &gt; x)
-\]</span></p>
-<p>For a value below a cutoff:</p>
-<p><span class="math display">\[
-P(X &lt; x)
-\]</span></p>
-<p>For finding a cutoff from a percentile:</p>
-<p><span class="math display">\[
-P(X \le x) = p
-\]</span></p>
-<p>For solving for standard deviation:</p>
-<p><span class="math display">\[
-z = \frac{x - \mu}{\sigma}\qquad \Rightarrow \qquad\sigma = \frac{x - \mu}{z}
-\]</span></p>
-</section>
-<section id="example-script-1" class="level3">
-<h3 class="anchored" data-anchor-id="example-script-1">Example script&nbsp;</h3>
+<section id="example-waiting-time" class="level3">
+<h3 class="anchored" data-anchor-id="example-waiting-time">Example: waiting time</h3>
+<p>Suppose a waiting time is uniformly distributed between 4 and 16 minutes.</p>
+<p><strong>1. Find the mean and standard deviation.</strong></p>
+<p><span class="math display">\[\mu=\frac{4+16}{2}=10\text{ minutes}\]</span></p>
+<p><span class="math display">\[\sigma=\sqrt{\frac{(16-4)^2}{12}}=\sqrt{12}\approx3.46\text{ minutes}\]</span></p>
+<p><strong>2. Find the probability of waiting less than 7 minutes.</strong> The favorable interval runs from 4 to 7, a length of 3.</p>
+<p><span class="math display">\[P(X&lt;7)=\frac{7-4}{16-4}=\frac{3}{12}=0.25\]</span></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># between two values</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(upper, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma) <span class="sc">-</span> </span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(lower, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># greater than</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(x, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># less than</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(x, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># cutoff from a percentile</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(p, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># solve for sigma</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(p_left)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> z</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="dv">16</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">7</span> <span class="sc">-</span> a) <span class="sc">/</span> (b <span class="sc">-</span> a)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">punif</span>(<span class="dv">7</span>, <span class="at">min =</span> a, <span class="at">max =</span> b)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p><strong>3. Find the probability of waiting between 7 and 13 minutes.</strong></p>
+<p><span class="math display">\[P(7&lt;X&lt;13)=\frac{13-7}{16-4}=\frac{6}{12}=0.50\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="dv">16</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">13</span> <span class="sc">-</span> <span class="dv">7</span>) <span class="sc">/</span> (b <span class="sc">-</span> a)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">punif</span>(<span class="dv">13</span>, <span class="at">min =</span> a, <span class="at">max =</span> b) <span class="sc">-</span> <span class="fu">punif</span>(<span class="dv">7</span>, <span class="at">min =</span> a, <span class="at">max =</span> b)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Check:</strong> For a cutoff outside the interval, the probability is 0 or 1 as appropriate. <code>punif()</code> handles those cases automatically.</p>
+</section>
+</section>
+<section id="normal-distribution-individual-observations" class="level2">
+<h2 class="anchored" data-anchor-id="normal-distribution-individual-observations">Normal Distribution: Individual Observations</h2>
+<section id="recognizing-a-normal-probability-question" class="level3">
+<h3 class="anchored" data-anchor-id="recognizing-a-normal-probability-question">Recognizing a normal probability question</h3>
+<p>A normal distribution is symmetric and bell-shaped, described by its mean <span class="math inline">\(\mu\)</span> (center) and standard deviation <span class="math inline">\(\sigma\)</span> (spread). A question about <strong>one randomly selected observation</strong> uses <span class="math inline">\(X\)</span> and the original population standard deviation <span class="math inline">\(\sigma\)</span>.</p>
+<p>The probability of a range is the area under the normal curve over that range. A single exact value has probability 0 for a continuous variable.</p>
+</section>
+<section id="standardizing-with-a-z-score" class="level3">
+<h3 class="anchored" data-anchor-id="standardizing-with-a-z-score">Standardizing with a z-score</h3>
+<p><span class="math display">\[z=\frac{x-\mu}{\sigma}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x     <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>z</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The z-score tells us how many standard deviations the observation is above (positive) or below (negative) the mean. To convert a z-score back into an original measurement:</p>
+<p><span class="math display">\[x=\mu+z\sigma\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>z     <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># By standardizing first</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> mu <span class="sc">+</span> (z <span class="sc">*</span> sigma)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>x</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For a normal variable, standardizing allows us to use the <strong>standard normal distribution</strong>, which has mean 0 and standard deviation 1.</p>
+</section>
+<section id="left-tail-right-tail-and-between-values-probabilities" class="level3">
+<h3 class="anchored" data-anchor-id="left-tail-right-tail-and-between-values-probabilities">Left-tail, right-tail, and between-values probabilities</h3>
+<p>Suppose <span class="math inline">\(X\)</span> is normally distributed with <span class="math inline">\(\mu=70\)</span> and <span class="math inline">\(\sigma=8\)</span>.</p>
+<p><strong>1. Probability below 78:</strong></p>
+<p><span class="math display">\[z=\frac{78-70}{8}=1\]</span></p>
+<p><span class="math display">\[P(X&lt;78)=P(Z&lt;1)\approx0.8413\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x     <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># By standardizing first</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(z)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Directly with the original units</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(x, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>2. Probability above 78:</strong> Use the complement because the entire area is 1.</p>
+<p><span class="math display">\[P(X&gt;78)=1-P(X&lt;78)=1-0.8413=0.1587\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>x     <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># By standardizing first</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(z)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Directly with the original units</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(x, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>3. Probability between 66 and 78:</strong> Subtract the area to the left of the lower cutoff from the area to the left of the upper cutoff.</p>
+<p><span class="math display">\[z_{66}=\frac{66-70}{8}=-0.5,\qquad z_{78}=1\]</span></p>
+<p><span class="math display">\[P(66&lt;X&lt;78)=P(Z&lt;1)-P(Z&lt;-0.5)\]</span></p>
+<p><span class="math display">\[\approx0.8413-0.3085=0.5328\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x1    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>x2    <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># By standardizing first</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(z)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Between two values</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(x1, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma) <span class="sc">-</span> <span class="fu">pnorm</span>(x2, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="finding-a-cutoff-from-a-percentile" class="level3">
+<h3 class="anchored" data-anchor-id="finding-a-cutoff-from-a-percentile">Finding a cutoff from a percentile</h3>
+<p>A percentile question gives a <strong>probability</strong> and asks for the <strong>measurement</strong>. If 90% of observations fall below a cutoff, the left-tail probability is <span class="math inline">\(p=0.90\)</span>.</p>
+<p><span class="math display">\[P(X&lt;x)=0.90,\qquad x=\mu+z_{0.90}\sigma\]</span></p>
+<p>For <span class="math inline">\(\mu=70\)</span> and <span class="math inline">\(\sigma=8\)</span>, <span class="math inline">\(z_{0.90}\approx1.2816\)</span>:</p>
+<p><span class="math display">\[x=70+(1.2816)(8)\approx80.25\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="dv">70</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>p     <span class="ot">&lt;-</span> <span class="fl">0.90</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Formula-based approach</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(p)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> mu <span class="sc">+</span> z <span class="sc">*</span> sigma</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Direct function</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(p, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Pay attention to the direction:</strong> If 10% is <em>above</em> a cutoff, 90% is <em>below</em> it. Use <code>qnorm(0.90, ...)</code>, or <code>qnorm(0.10, ..., lower.tail = FALSE)</code>.</p>
+</section>
+<section id="solving-for-the-standard-deviation" class="level3">
+<h3 class="anchored" data-anchor-id="solving-for-the-standard-deviation">Solving for the standard deviation</h3>
+<p>When the mean, a cutoff, and the percentage below that cutoff are known, first find the corresponding z-score:</p>
+<p><span class="math display">\[z=\frac{x-\mu}{\sigma}\quad\Rightarrow\quad\sigma=\frac{x-\mu}{z}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> (x <span class="sc">-</span> <span class="fu">mu</span>() <span class="sc">/</span> z</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Example:</strong> A normal variable has mean 50, and 84.13% of observations are below 56. Since the percentile corresponds approximately to <span class="math inline">\(z=1\)</span>:</p>
+<p><span class="math display">\[\sigma\approx\frac{56-50}{1}=6\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>mu      <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>x       <span class="ot">&lt;-</span> <span class="dv">56</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>p_left  <span class="ot">&lt;-</span> .<span class="dv">8413</span> </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>z       <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(p_left)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>sigma   <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> z</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>sigma</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The standard deviation must be positive. Check that the cutoff and percentile are on consistent sides of the mean. A percentile of 50% provides no information about the standard deviation because its z-score is 0.</p>
 </section>
 </section>
 <section id="graphs-of-normal-distributions" class="level2">
 <h2 class="anchored" data-anchor-id="graphs-of-normal-distributions">Graphs of Normal Distributions</h2>
-<section id="identification-2" class="level3">
-<h3 class="anchored" data-anchor-id="identification-2">Identification</h3>
-<p>Conceptual problems comparing:</p>
+<section id="what-the-mean-and-standard-deviation-tell-us" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-mean-and-standard-deviation-tell-us">What the mean and standard deviation tell us</h3>
 <ul>
-<li><p>centers of the curves</p></li>
-<li><p>width/spread of the curves</p></li>
-<li><p>whether means are the same or different</p></li>
-<li><p>whether standard deviations are the same or different</p></li>
+<li>The <strong>mean</strong> (<span class="math inline">\(\mu\)</span>) locates the center and highest point of a normal curve.</li>
+<li>The <strong>standard deviation</strong> (<span class="math inline">\(\sigma\)</span>) describes its horizontal spread. Larger SD means a wider, lower curve; smaller SD means a narrower, taller curve.</li>
+<li>Normal curves always enclose a total area of 1, regardless of their center or spread.</li>
 </ul>
 </section>
-<section id="key-ideas" class="level3">
-<h3 class="anchored" data-anchor-id="key-ideas">Key ideas</h3>
-<p><span class="math display">\[
-\text{Different centers} \Rightarrow \text{different means}\\
-\text{Wider/flatter curve} \Rightarrow \text{larger standard deviation}\\
-\text{Narrower/taller curve} \Rightarrow \text{smaller standard deviation}
-\]</span></p>
+<section id="visual-example-1-same-mean-different-standard-deviations" class="level3">
+<h3 class="anchored" data-anchor-id="visual-example-1-same-mean-different-standard-deviations">Visual example 1: Same mean, different standard deviations</h3>
+<p>Both distributions below have mean 50. Compare the width and height of the two curves. The taller curve has the <strong>smaller</strong> standard deviation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to interpret the graph:</strong> The highest points line up at 50, indicating equal means. The dashed distribution extends farther to either side, so it has greater variability. Its peak is lower because the area under each curve must still equal 1.</p>
+</section>
+<section id="visual-example-2-different-means-same-standard-deviation" class="level3">
+<h3 class="anchored" data-anchor-id="visual-example-2-different-means-same-standard-deviation">Visual example 2: Different means, same standard deviation</h3>
+<p>The next two distributions have SD 6, but their means are 42 and 58.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>How to interpret the graph:</strong> The peaks occur at different horizontal positions, indicating different means. The two curves have matching widths and heights, consistent with equal standard deviations. If values are shown on the horizontal axis, subtract the two centers to find how far apart the means are.</p>
+</section>
+<section id="check-your-understanding" class="level3">
+<h3 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h3>
+<ol type="1">
+<li>Two curves share a peak location, but one is flatter. Which parameter differs? <strong>Standard deviation.</strong></li>
+<li>Two curves have equal widths, but one is shifted to the right. Which parameter differs? <strong>Mean.</strong></li>
+<li>A curve becomes narrower while its center remains fixed. What happens to its peak height? <strong>It increases.</strong></li>
+</ol>
 </section>
 </section>
 <section id="empirical-rule" class="level2">
 <h2 class="anchored" data-anchor-id="empirical-rule">Empirical Rule</h2>
-<section id="identification-3" class="level3">
-<h3 class="anchored" data-anchor-id="identification-3">Identification</h3>
-<p>Problem shows:</p>
-<ul>
-<li><p>a normal curve</p></li>
-<li><p>shaded regions</p></li>
-<li><p>labels involving 𝜇, 𝜇 + 𝜎, 𝜇 + 2𝜎, 𝜇 + 3𝜎</p></li>
-</ul>
+<section id="approximate-areas-in-a-normal-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="approximate-areas-in-a-normal-distribution">Approximate areas in a normal distribution</h3>
+<p>For a normal distribution, approximately:</p>
+<p><span class="math display">\[P(\mu-\sigma&lt;X&lt;\mu+\sigma)\approx0.68\]</span></p>
+<p><span class="math display">\[P(\mu-2\sigma&lt;X&lt;\mu+2\sigma)\approx0.95\]</span></p>
+<p><span class="math display">\[P(\mu-3\sigma&lt;X&lt;\mu+3\sigma)\approx0.997\]</span></p>
+<p>These are <strong>approximations</strong>. Use <code>pnorm()</code> when an exact normal-model probability is requested.</p>
 </section>
-<section id="key-ideas-1" class="level3">
-<h3 class="anchored" data-anchor-id="key-ideas-1">Key ideas</h3>
-<p><span class="math display">\[
-68\% \text{ is within } \mu \pm \sigma\\
-95\% \text{ is within } \mu \pm 2\sigma\\
-99.7\% \text{ is within } \mu \pm 3\sigma
-\]</span></p>
-</section>
-<section id="supporting-script" class="level3">
-<h3 class="anchored" data-anchor-id="supporting-script">Supporting Script</h3>
+<section id="visual-example-reading-the-standard-deviation-labels" class="level3">
+<h3 class="anchored" data-anchor-id="visual-example-reading-the-standard-deviation-labels">Visual example: Reading the standard-deviation labels</h3>
+<p>The center is <span class="math inline">\(\mu\)</span>. Moving one tick to the right gives <span class="math inline">\(\mu+\sigma\)</span>, two ticks gives <span class="math inline">\(\mu+2\sigma\)</span>, and three ticks gives <span class="math inline">\(\mu+3\sigma\)</span>. Moving left gives the corresponding negative offsets.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="at">from =</span> <span class="sc">-</span><span class="dv">4</span>, <span class="at">to =</span> <span class="dv">4</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Reading a shaded area:</strong> A diagram shading from the center to <span class="math inline">\(\mu+2\sigma\)</span> represents approximately 47.5% of all observations, because one half of the 95% central area lies to the right of the mean. The right tail beyond <span class="math inline">\(\mu+2\sigma\)</span> contains approximately 2.5%. Similarly, the area from the mean to <span class="math inline">\(\mu+3\sigma\)</span> is approximately 49.85%, leaving about 0.15% in the right tail.</p>
+<p>These are approximations. Use <code>pnorm()</code> when an exact normal-model probability is requested.</p>
+</section>
+<section id="example" class="level3">
+<h3 class="anchored" data-anchor-id="example">Example</h3>
+<p>Suppose <span class="math inline">\(\mu=100\)</span> and <span class="math inline">\(\sigma=15\)</span>.</p>
+<ul>
+<li>About 68% of observations fall between <span class="math inline">\(100-15=85\)</span> and <span class="math inline">\(100+15=115\)</span>.</li>
+<li>About 95% fall between <span class="math inline">\(100-30=70\)</span> and <span class="math inline">\(100+30=130\)</span>.</li>
+<li>About 99.7% fall between <span class="math inline">\(100-45=55\)</span> and <span class="math inline">\(100+45=145\)</span>.</li>
+</ul>
+<p>The normal curve is symmetric. About 34% lies between the mean and one SD above it, and about 2.5% lies above two SDs.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="dv">100</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">15</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify the empirical rule with normal probabilities</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">+</span> sigma, mu, sigma)   <span class="sc">-</span> <span class="fu">pnorm</span>(mu <span class="sc">-</span> sigma, mu, sigma)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>sigma, mu, sigma) <span class="sc">-</span> <span class="fu">pnorm</span>(mu <span class="sc">-</span> <span class="dv">2</span><span class="sc">*</span>sigma, mu, sigma)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">+</span> <span class="dv">3</span><span class="sc">*</span>sigma, mu, sigma) <span class="sc">-</span> <span class="fu">pnorm</span>(mu <span class="sc">-</span> <span class="dv">3</span><span class="sc">*</span>sigma, mu, sigma)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Right tail beyond 2 standard deviations</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>sigma, mu, sigma, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma),</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">from =</span> mu <span class="sc">-</span> <span class="dv">4</span><span class="sc">*</span>sigma, <span class="at">to =</span> mu <span class="sc">+</span> <span class="dv">4</span><span class="sc">*</span>sigma,</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">xlab =</span> <span class="st">"Value"</span>, <span class="at">ylab =</span> <span class="st">"Density"</span>, <span class="at">main =</span> <span class="st">"Empirical rule"</span>)</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> mu <span class="sc">+</span> (<span class="sc">-</span><span class="dv">3</span><span class="sc">:</span><span class="dv">3</span>)<span class="sc">*</span>sigma, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"grey60"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="example-locate-an-observation-on-a-normal-curve" class="level3">
+<h3 class="anchored" data-anchor-id="example-locate-an-observation-on-a-normal-curve">Example: Locate an observation on a normal curve</h3>
+<p>Suppose an observation is <span class="math inline">\(X=65\)</span> in a population with mean <span class="math inline">\(\mu=50\)</span> and standard deviation <span class="math inline">\(\sigma=5\)</span>. Where should the observation be placed on a normal curve?</p>
+<p><strong>Step 1. Compute its z-score.</strong></p>
+<p><span class="math display">\[z=\frac{x-\mu}{\sigma}=\frac{65-50}{5}=3\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>z</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Step 2. Interpret the sign and magnitude.</strong></p>
+<p>The positive value means the observation lies <strong>to the right</strong> of the mean. A z-score of 3 means it is <strong>three standard deviations above</strong> the mean, near the right tail.</p>
+<p><strong>Step 3. Check its location on the curve.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>mu      <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sigma   <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>x       <span class="ot">&lt;-</span> <span class="dv">65</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> sigma</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>z</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </section>
-<section id="sampling-distribution-of-the-mean-barx" class="level2">
-<h2 class="anchored" data-anchor-id="sampling-distribution-of-the-mean-barx">Sampling distribution of the mean <span class="math inline">\(\bar{X}\)</span></h2>
-<section id="identification-4" class="level3">
-<h3 class="anchored" data-anchor-id="identification-4">Identification</h3>
-<p>Problem gives:</p>
-<ul>
-<li><p>“sample mean”</p></li>
-<li><p>“a random sample of <span class="math inline">\(n\)</span>”</p></li>
-<li><p>“what is the probability that the sample mean…”</p></li>
-<li><p>“sampling distribution”</p></li>
-</ul>
-</section>
-<section id="key-formulas-2" class="level3">
-<h3 class="anchored" data-anchor-id="key-formulas-2">Key formulas</h3>
-<p>Mean of the sampling distribution:</p>
-<p><span class="math display">\[
-\mu_{\bar{X}} = \mu
-\]</span></p>
-<p>Standard deviation of the sampling distribution, also called the standard error:</p>
-<p><span class="math display">\[
-\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}
-\]</span></p>
-<p>If variance is given first:</p>
-<p><span class="math display">\[
-\sigma = \sqrt{\text{variance}}\\
-\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}
-\]</span></p>
-<p>Probability forms:</p>
-<p><span class="math display">\[
-P(\bar{X} &lt; x)\\
-P(\bar{X} &gt; x)\\
-P\bigl(|\bar{X} - \mu| &lt; a\bigr)\\
-P\bigl(|\bar{X} - \mu| &gt; a\bigr)
-\]</span></p>
-<p>Expanded interval forms:</p>
-<p><span class="math display">\[
-P(\mu - a &lt; \bar{X} &lt; \mu + a)\\
-P(\bar{X} &lt; \mu - a) + P(\bar{X} &gt; \mu + a)
-\]</span></p>
-</section>
-<section id="example-script-2" class="level3">
-<h3 class="anchored" data-anchor-id="example-script-2">Example script</h3>
+<section id="sampling-distribution-of-the-sample-mean" class="level2">
+<h2 class="anchored" data-anchor-id="sampling-distribution-of-the-sample-mean">Sampling Distribution of the Sample Mean</h2>
+<section id="recognizing-a-sample-mean-question" class="level3">
+<h3 class="anchored" data-anchor-id="recognizing-a-sample-mean-question">Recognizing a sample-mean question</h3>
+<p>If a question concerns the <strong>average of</strong> <span class="math inline">\(n\)</span> randomly selected observations, it concerns <span class="math inline">\(\bar X\)</span>, the sample mean. Repeated random samples produce different sample means, forming a sampling distribution.</p>
+<p>The center of that sampling distribution is the population mean:</p>
+<p><span class="math display">\[\mu_{\bar X}=\mu\]</span></p>
+<p>For independent observations with population standard deviation <span class="math inline">\(\sigma\)</span>, its standard deviation (the <strong>standard error</strong>) is:</p>
+<p><span class="math display">\[\sigma_{\bar X}=SE=\frac{\sigma}{\sqrt n}\]</span></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># if variance is given</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(variance)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># standard error</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># less than</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(xbar, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># greater than</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(xbar, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># within a distance of mu</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">+</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se) <span class="sc">-</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(mu <span class="sc">-</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co"># greater than a distance from mu</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> (<span class="fu">pnorm</span>(mu <span class="sc">+</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se) <span class="sc">-</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>       <span class="fu">pnorm</span>(mu <span class="sc">-</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>se</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>A larger sample size reduces the standard error. The population standard deviation <span class="math inline">\(\sigma\)</span> describes individual observations, while <span class="math inline">\(SE\)</span> describes the variability of sample means.</p>
+<p><strong>When is a normal calculation appropriate?</strong> If the population distribution is normal, the sample mean is normal for any sample size. For sufficiently large independent samples, the central limit theorem often makes the sampling distribution approximately normal even when the population is not normal. The approximation depends on the population shape and sample size.</p>
+</section>
+<section id="example-a-sample-average" class="level3">
+<h3 class="anchored" data-anchor-id="example-a-sample-average">Example: a sample average</h3>
+<p>Suppose a population has mean <span class="math inline">\(\mu=60\)</span> and standard deviation <span class="math inline">\(\sigma=12\)</span>. Consider independent random samples of <span class="math inline">\(n=36\)</span>.</p>
+<p><strong>1. Find the mean and standard error of</strong> <span class="math inline">\(\bar X\)</span>.</p>
+<p><span class="math display">\[\mu_{\bar X}=60\]</span></p>
+<p><span class="math display">\[SE=\frac{12}{\sqrt{36}}=\frac{12}{6}=2\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="dv">60</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">12</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>n     <span class="ot">&lt;-</span> <span class="dv">36</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>se    <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>se</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>2. Find the probability that a sample mean is below 63.</strong></p>
+<p><span class="math display">\[z=\frac{63-60}{2}=1.5\]</span></p>
+<p><span class="math display">\[P(\bar X&lt;63)=P(Z&lt;1.5)\approx0.9332\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize first</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="dv">63</span> <span class="sc">-</span> mu) <span class="sc">/</span> se</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(z)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Directly using the sampling distribution</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">63</span>, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>3. Find the probability that a sample mean is between 58 and 62.</strong></p>
+<p><span class="math display">\[z_{58}=\frac{58-60}{2}=-1,\qquad z_{62}=\frac{62-60}{2}=1\]</span></p>
+<p><span class="math display">\[P(58&lt;\bar X&lt;62)=P(-1&lt;Z&lt;1)\approx0.6827\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Directly using the sampling distribution</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">62</span>, <span class="at">mean =</span> mu, <span class="at">sd =</span> se) <span class="sc">-</span>   <span class="fu">pnorm</span>(<span class="dv">58</span>, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="if-the-population-variance-is-given" class="level3">
+<h3 class="anchored" data-anchor-id="if-the-population-variance-is-given">If the population variance is given</h3>
+<p>Variance is the <strong>square</strong> of standard deviation. If <span class="math inline">\(\sigma^2=144\)</span>, then <span class="math inline">\(\sigma=\sqrt{144}=12\)</span>.</p>
+<p><span class="math display">\[SE=\sqrt{\frac{\sigma^2}{n}}=\frac{\sqrt{144}}{\sqrt{36}}=2\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>variance <span class="ot">&lt;-</span> <span class="dv">144</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>n        <span class="ot">&lt;-</span> <span class="dv">36</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>sigma    <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(variance)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>se       <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>se</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalent calculation directly from the variance</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(variance <span class="sc">/</span> n)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="within-or-farther-than-a-distance-from-the-mean" class="level3">
+<h3 class="anchored" data-anchor-id="within-or-farther-than-a-distance-from-the-mean">Within or farther than a distance from the mean</h3>
+<p>“Within <span class="math inline">\(a\)</span> units of the mean” describes an interval:</p>
+<p><span class="math display">\[P(|\bar X-\mu|&lt;a)=P(\mu-a&lt;\bar X&lt;\mu+a)\]</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>“More than <span class="math inline">\(a\)</span> units from the mean” includes <strong>both tails</strong>:</p>
+<p><span class="math display">\[P(|\bar X-\mu|&gt;a)=1-P(\mu-a&lt;\bar X&lt;\mu+a)\]</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="2341-exam-3-guide_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>For <span class="math inline">\(\mu=60\)</span>, <span class="math inline">\(SE=2\)</span>, and <span class="math inline">\(a=3\)</span>, the central interval is 57 to 63.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>mu     <span class="ot">&lt;-</span> <span class="dv">60</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sigma  <span class="ot">&lt;-</span> <span class="dv">12</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>n      <span class="ot">&lt;-</span> <span class="dv">36</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>amount <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>se     <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Within 3 units of the mean</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>within <span class="ot">&lt;-</span> <span class="fu">pnorm</span>(mu <span class="sc">+</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se) <span class="sc">-</span> </span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>              <span class="fu">pnorm</span>(mu <span class="sc">-</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>within</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="co"># More than 3 units away, in either direction</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>outside <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> within</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>outside</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Equivalent: add the two tails</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(mu <span class="sc">-</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se) <span class="sc">+</span> </span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pnorm</span>(mu <span class="sc">+</span> amount, <span class="at">mean =</span> mu, <span class="at">sd =</span> se, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="individual-observation-or-sample-mean" class="level3">
+<h3 class="anchored" data-anchor-id="individual-observation-or-sample-mean">Individual observation or sample mean?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Individual observation (<span class="math inline">\(X\)</span>)</th>
+<th>Sample mean (<span class="math inline">\(\bar X\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Look for</td>
+<td>One randomly selected observation</td>
+<td>Average of a sample of \(n\) observations</td>
+</tr>
+<tr class="even">
+<td>Standard deviation to use</td>
+<td><span class="math inline">\(\sigma\)</span></td>
+<td><span class="math inline">\(\dfrac{\sigma}{\sqrt n}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Z-score</td>
+<td><span class="math inline">\(\dfrac{x-\mu}{\sigma}\)</span></td>
+<td><span class="math inline">\(\dfrac{\bar x-\mu}{\sigma/\sqrt n}\)</span></td>
+</tr>
+<tr class="even">
+<td>Include in R Function</td>
+<td><code>sd = sigma</code></td>
+<td><code>sd = sigma / sqrt(n)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Remember: When calculating probabilities for sample means, use the standard error in <code>pnorm()</code>.</p>
+<p>Using the same population (<span class="math inline">\(\mu=60\)</span>, <span class="math inline">\(\sigma=12\)</span>), the probability of an <strong>individual</strong> observation exceeding 63 uses <code>sd = 12</code>. The probability of the <strong>average of 36 observations</strong> exceeding 63 uses <code>sd = 2</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> <span class="dv">60</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">12</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>n     <span class="ot">&lt;-</span> <span class="dv">36</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co"># One observation</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">63</span>, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Average of 36 observations</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">63</span>, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
