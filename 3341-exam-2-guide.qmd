@@ -1,5 +1,5 @@
 ---
-title: "Exam 2 Study Guide"
+title: "3341 Exam 2 Study Guide"
 format:
   html:
     toc: true
@@ -16,7 +16,7 @@ execute:
 ### Common R Functions and Critical Values
 
 | Need | R function or example |
-|----------------------------|----------------------------------------|
+|------------------------------|------------------------------------------|
 | Mean, sample standard deviation, sample variance | `mean(x)`, `sd(x)`, `var(x)` |
 | Sample size and square root | `length(x)`, `sqrt(x)` |
 | Normal critical value | `qnorm(0.975)` |
@@ -246,7 +246,7 @@ $$ (\hat p_1-\hat p_2)\pm z_{1-\alpha/2}\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|---------------------|-------------------------|-------------------------|
+|----------------------|-------------------------|-------------------------|
 | What are the sample proportions? | Divide the number of successes by the sample size for each group. | `p1 <- x1/n1` and `p2 <- x2/n2` |
 | What is the difference between proportions? | Subtract Population 2 from Population 1. | `p1 - p2` |
 | What is the pooled proportion? | Combine the successes and sample sizes from both groups. | `(x1 + x2)/(n1 + n2)` |

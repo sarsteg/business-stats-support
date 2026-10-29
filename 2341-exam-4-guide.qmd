@@ -1,6 +1,13 @@
 ---
-title: "Exam 4"
-format: html
+title: "2341 Exam 4 Guide"
+format: 
+  html: 
+    toc: true
+    toc-location: left
+    toc-title: "Topics"
+    toc-depth: 4
+    css: styles.css
+engine: knitr
 execute:
   eval: false
   warning: false

@@ -1,0 +1,562 @@
+---
+title: "Unit 3 Study Guide: Regression"
+subtitle: "General problem types, formulas, and R methods"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## How to use this guide
+
+Choose the method that matches what the problem gives you. You only need `lm()` when you are asked to *fit* a model from observations. If the equation or regression output is already provided, read the coefficients and calculate directly.
+
+The examples below use **practice values that are separate from the exam**. Each topic puts the mathematical calculation next to the equivalent R calculation. Whenever R code uses `x`, `y`, `x1`, `x2`, or `group`, these are example variable names. Either use these as column names, or replace them with the column names you create. R is case-sensitive: `Price` and `price` are different names.
+
+### Quick R reference
+
+| If the question gives you... | Use... |
+|----------------------------------|--------------------------------------|
+| A regression equation and predictor values | Substitute numbers using R arithmetic |
+| A coefficient table | Read estimates and p-values; calculate from supplied values |
+| Rows of observations to fit a model | `read.table()` or `data.frame()` then `lm()` |
+| A fitted model and a new predictor value | `predict(model, newdata = data.frame(x = ...))` |
+| A fitted model and mean-response interval | `predict(model, ..., interval = "confidence")` |
+| A fitted model and individual prediction interval | `predict(model, ..., interval = "prediction")` |
+| An ANOVA table | Read Significance F; or calculate F from MSR/MSE |
+| A coefficient estimate and standard error | `b / SE`; use `pt()` for the two-sided p-value |
+| A fitted model with coefficients | `summary(model)` |
+| A fitted model with residuals | `resid(model)`; `sum(resid(model)^2)` |
+
+: **Variable naming reminder:** `lm(y ~ x, data = dat)` uses the column names `y` and `x` in `dat`. `predict(..., newdata = data.frame(x = 7))` uses *the identical predictor name*. For `lm(price ~ sqft + wood, data = dat)`, use `data.frame(sqft = ..., wood = ...)`.
+
+### Reading Regression Ouput
+
+| Output | What students should look for |
+|--------------------|----------------------------------------------------|
+| Estimate | The coefficient used to construct the regression equation |
+| Standard Error | The estimated uncertainty associated with a coefficient |
+| t value | The test statistic for an individual coefficient |
+| Pr(\>\|t\|) | The p-value used to evaluate whether the coefficient differs significantly from zero |
+
+#### Regression Model Fit
+
+-   SSE: Measures the total squared prediction errors. Smaller values indicate a better fit to the observed data when comparing models on the same observations.
+
+-   MSE: Measures squared prediction error after accounting for residual degrees of freedom.
+
+-   Standard error (SE): Describes the typical size of residual variation, expressed in the units of the dependent variable.
+
+-   $R^2$: Represents the proportion of variation in the dependent variable explained by the regression model.
+
+-   Adjusted $R^2$: Adjusts for the number of predictors, helping evaluate whether additional variables improve model fit.
+
+## Understanding regression equations
+
+### Simple and multiple regression notation
+
+Simple population model:
+
+$$y_i=\beta_0+\beta_1 x_i+\varepsilon_i$$
+
+Simple fitted equation:
+
+$$\hat y=b_0+b_1x$$
+
+Multiple fitted equation:
+
+$$\hat y=b_0+b_1x_1+b_2x_2+\cdots+b_kx_k$$
+
+-   $y$: observed response; $\hat y$: predicted response.
+-   $b_0$: intercept, the prediction when all predictors equal zero.
+-   $b_j$: predicted change in $y$ for a one-unit increase in predictor $x_j$, with other predictors held constant.
+-   $e=y-\hat y$: residual, the observed value minus the predicted value.
+-   $\beta$ denotes a population parameter; $b$ denotes an estimate from data.
+
+### Reading a regression output table
+
+If a problem supplies a coefficient table, read the numbers in its **Coefficients** or **Estimate** column. For illustration, consider the supplied *practice* output:
+
+| Term          | Estimate | Std. Error | p-value |
+|---------------|---------:|-----------:|--------:|
+| Intercept     |    12.00 |       4.00 |    0.01 |
+| Hours studied |     3.50 |       0.70 |   0.002 |
+| Attendance    |     1.20 |       0.60 |    0.07 |
+
+The prediction equation is
+
+$$\widehat{score}=12.00+3.50(\text{hours})+1.20(\text{attendance})$$
+
+For 4 hours studied and an attendance value of 5:
+
+$$\widehat{score}=12+3.50(4)+1.20(5)=32$$
+
+```{r}
+# If coefficients are already provided, use basic arithmetic.
+12 + (3.50 * 4) + (1.20 * 5)
+```
+
+The interpretation of `3.50` is an expected 3.50-point increase in the predicted score for one more hour studied, **holding attendance constant**. You do not need a dataset or `lm()` for this kind of question.
+
+```{r}
+b_0 <- NA
+
+b_1 <- NA
+x_1 <- NA
+
+b_2 <- NA
+x_2 <- NA
+
+y <- b_0 + (b_1 * x_1) + (b_2 * x_2)
+y
+```
+
+### Comparing two predictions
+
+If only one predictor changes, subtract the two predictions or use the slope directly:
+
+$$\Delta\hat y=b_1(x_{1,B}-x_{1,A})$$
+
+With the practice slope of 3.50, compare 6 hours to 4 hours, holding attendance constant:
+
+$$\Delta\widehat{score}=3.50(6-4)=7$$
+
+```{r}
+3.50 * (6 - 4)
+```
+
+## Fitting a regression equation when data are provided
+
+### Entering a small table into R
+
+When the question supplies rows of observations, enter them **by row**. This practice dataset uses arbitrary values unrelated to the exam.
+
+`x` is the independent variable and `y` is the dependent variable.
+
+You can update these column names. If your problem uses `Price` and `Sqft`, name the columns `Price` and `Sqft` in the first row, then write `lm(Price ~ Sqft, data = dat)`.
+
+#### Method 1
+
+```{r}
+dat <- read.table(header = TRUE, text = "
+x   y
+1   4
+2   5
+3   7
+4   8
+5  11
+6  12
+")
+
+dat
+```
+
+#### Method 2
+
+To help prepare values to be entered into `c()`, use Excel's `TEXJOIN(delimiter = ",", ignore_empty = FALSE, A1:A5)`.
+
+```{r}
+x <- c(1, 2, 3, 4, 5, 6)
+y <- c(4, 5, 7, 8, 11, 12)
+
+dat <- data.frame(x, y)
+```
+
+#### Method 3
+
+See Excel formula in Method 2 above.
+
+```{r}
+dat <- data.frame(
+  x = c(1, 2, 3, 4, 5, 6),
+  y = c(4, 5, 7, 8, 11, 12)
+)
+```
+
+### Calculating the least-squares line
+
+The least-squares regression line is the line that best fits the observed data by minimizing the sum of squared errors (SSE).
+
+Each observation has a residual (error), which is the difference between its observed value and the value predicted by the regression line:
+
+$$
+ e_i=y_i-\hat{y}_i 
+$$
+
+The least-squares method finds the slope ($b_1$) and intercept ($b_0$) that minimize:
+
+$$
+SSE=\sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+$$
+
+Squaring the errors prevents positive and negative residuals from canceling each other out and gives greater weight to larger errors.
+
+The resulting regression equation is:
+
+$$
+{\hat{y}=b_0+b_1x}
+$$
+
+-   $b_0$ (intercept): The predicted value of (y) when (x=0).
+-   $b_1$ (slope): The predicted change in (y) for a one-unit increase in (x).
+
+To find the least-squares regression line, we need to calculate the slope and intercept. We first calculate the slope using the relationship between $x$ and $y$, then use the slope and the sample means to calculate the intercept.
+
+$$b_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad b_0=\bar y-b_1\bar x$$
+
+Using the six observations entered earlier, we can calculate the slope and intercept using R. We will first calculate the components of the formulas, then compare our answers with the results from `lm()`.
+
+```{r}
+x <- dat$x
+y <- dat$y
+
+b1 <- sum((x - mean(x)) * (y - mean(y))) /
+      sum((x - mean(x))^2)
+b0 <- mean(y) - b1 * mean(x)
+
+b0
+b1
+```
+
+R can fit the same model directly:
+
+```{r}
+fit <- lm(y ~ x, data = dat)
+
+summary(fit)  # Coefficients, standard errors, t tests, and R-squared
+```
+
+Read `Intercept` and `x` in the **Estimate** column to write $\hat y=b_0+b_1x$. `fit` is simply the name chosen for the saved model.
+
+### Predicted values, residuals, and squared errors
+
+Once we have a regression equation, we can use it to calculate predicted values and determine how far those predictions are from the observed values.
+
+-   Predicted value ($\hat y$): The value obtained by substituting \\(x\\) into the regression equation.
+
+-   Residual ($e$): The difference between the observed and predicted values, $e=y-\hat y$.
+
+-   Squared error ($e^2$): The residual squared, which measures the squared distance between the observed and predicted values.
+
+If a question *provides* $\hat y=5+2x$ and asks about an observed case with $x=3$ and $y=10$:
+
+$$\hat y=5+2(3)=11\\
+e=y-\hat y=10-11=-1\\
+e^2=(-1)^2=1
+$$
+
+```{r}
+predicted     <- 5 + 2 * 3
+error         <- 10 - predicted
+squared_error <- error^2
+
+c(predicted = predicted, 
+  error = error,
+  squared_error = squared_error)
+```
+
+When you have fitted a model using the rows supplied in the question, R can calculate all residuals:
+
+```{r}
+fitted(fit)         # Predicted values for the observed rows
+resid(fit)          # Observed minus predicted values
+sum(resid(fit)^2)   # SSE
+```
+
+### Predicting a new value using a fitted model
+
+The column name in `newdata` **must match the predictor name in `lm()`**. Here that name is `x`:
+
+```{r}
+predict(fit, 
+        newdata = data.frame(x = 7)
+        )
+```
+
+If the model is `lm(Price ~ Sqft + Wood, data = dat)`, the corresponding call would be `predict(fit, newdata = data.frame(Sqft = 2000, Wood = 1))`.
+
+### Multiple regression from rows of data
+
+If the question supplies a dependent variable and two predictors, enter all columns in one table. This independent practice example illustrates the procedure:
+
+```{r}
+multi <- read.table(header = TRUE, text = "
+score hours attendance
+ 60     2          7
+ 66     3          8
+ 64     4          6
+ 74     5          9
+ 73     6          7
+ 80     7         10
+ 76     8          6
+ 87     9          9
+")
+
+fit_multi <- lm(score ~ hours + attendance, data = multi)
+
+summary(fit_multi)
+```
+
+To make a prediction after fitting this model:
+
+```{r}
+predict(fit_multi,
+        newdata = data.frame(hours = 5, attendance = 8))
+```
+
+For a model with different variables, replace `score`, `hours`, and `attendance` with the actual column names from your table.
+
+## Evaluating regression model fit
+
+### SSE, MSE, and standard error
+
+$$SSE=\sum(y_i-\hat y_i)^2,\quad MSE=\frac{SSE}{n-k-1},\quad s_e=\sqrt{MSE}$$
+
+Here $k$ is the number of predictors. For simple regression $k=1$, so $MSE=SSE/(n-2)$.
+
+If a problem gives residuals of $-1$, $2$, and $-2$, their contribution to SSE is $1+4+4=9$:
+
+```{r}
+sum(c(-1, 2, -2)^2)
+```
+
+If SSE = 90, $n=12$, and $k=2$:
+
+$$MSE=\frac{90}{12-2-1}=10,\qquad s_e=\sqrt{10}\approx3.16$$
+
+```{r}
+MSE <- 90 / (12 - 2 - 1)
+
+sqrt(MSE)
+```
+
+For a model you fitted from provided observations:
+
+```{r}
+sum(resid(fit)^2)  # SSE
+
+sigma(fit)         # Residual standard error
+```
+
+### SSR, TSS, and R-squared
+
+$$TSS=\sum(y_i-\bar y)^2,\qquad SSR=TSS-SSE$$
+
+$$R^2=\frac{SSR}{TSS}=1-\frac{SSE}{TSS}$$
+
+If an output table provides $SSR=180$ and $TSS=240$:
+
+$$R^2=180/240=0.75$$
+
+```{r}
+180 / 240
+1 - (240 - 180) / 240
+```
+
+Interpret this as **75% of the sample variation in the dependent variable explained by the fitted model**. For a model fitted in R:
+
+```{r}
+summary(fit)$r.squared
+```
+
+### Adjusted R-squared
+
+$$R^2_{adj}=1-(1-R^2)\frac{n-1}{n-k-1}$$
+
+For $R^2=0.75$, $n=30$, and $k=2$:
+
+```{r}
+1 - (1 - 0.75) * (30 - 1) / (30 - 2 - 1)
+```
+
+When R fits the model, find adjusted R-squared in `summary(fit)$adj.r.squared`.
+
+## Confidence and prediction intervals
+
+| If the problem asks about... | Use |
+|----|----|
+| The average outcome for observations with a particular predictor value | Confidence interval |
+| The outcome for one new individual observation | Prediction interval |
+
+### Choosing the appropriate interval
+
+A **confidence interval** estimates the *average* response at a predictor value. A **prediction interval** covers one *new individual* response and is generally wider.
+
+For simple linear regression, let $S_{xx}=\sum(x_i-\bar x)^2$, $t^*=t_{1-\alpha/2,n-2}$, and $\hat y_0=b_0+b_1x_0$.
+
+Confidence interval for the mean response:
+
+$$\hat y_0\pm t^*s_e\sqrt{\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
+
+Prediction interval for one new observation:
+
+$$\hat y_0\pm t^*s_e\sqrt{1+\frac1n+\frac{(x_0-\bar x)^2}{S_{xx}}}$$
+
+The additional 1 accounts for variability in an individual response. Given the *same* fitted model and predictor value, calculate either interval in R:
+
+```{r}
+# x must match the predictor named in lm(y ~ x, data = dat).
+predict(fit, 
+        newdata = data.frame(x = 4),
+        interval = "confidence", 
+        level = 0.95
+        )
+
+predict(fit, 
+        newdata = data.frame(x = 4),
+        interval = "prediction", 
+        level = 0.95
+        )
+```
+
+### Calculating an interval from summary values
+
+When the problem supplies $n$, $\bar x$, $S_{xx}$, $s_e$, and the regression equation, you can calculate without fitting a dataset. As an independent practice example, suppose $n=10$, $\bar x=5$, $S_{xx}=90$, $s_e=1.5$, $x_0=6$, and $\hat y_0=8$.
+
+```{r}
+n      <- 10
+xbar   <- 5
+Sxx    <- 90
+se     <- 1.5
+x0     <- 6
+yhat0  <- 8
+t_star <- qt(0.975, df = n - 2)
+
+# Mean-response confidence interval
+ME_mean <- t_star * se * sqrt(1/n + (x0-xbar)^2/Sxx)
+
+c(lower = yhat0 - ME_mean, 
+  upper = yhat0 + ME_mean)
+
+# Individual prediction interval
+ME_pred <- t_star * se * sqrt(1 + 1/n + (x0-xbar)^2/Sxx)
+
+c(lower = yhat0 - ME_pred, 
+  upper = yhat0 + ME_pred)
+```
+
+If your problem concerns a count and the ordinary regression prediction interval extends below zero, the mathematical calculation may have a negative bound. Follow any instructions about reporting physically possible counts; when the answer format requires a nonnegative bound, explain the zero adjustment separately.
+
+## Statistical inference using regression output
+
+### Testing the overall regression model (F test)
+
+$$H_0:\beta_1=\beta_2=\cdots=\beta_k=0$$
+
+$$H_A:\text{at least one predictor has a nonzero slope}$$
+
+$$MSR=SSR/k,\qquad MSE=SSE/(n-k-1),\qquad F=MSR/MSE$$
+
+With practice values $SSR=240$, $SSE=80$, $n=20$, and $k=2$:
+
+$$F=\frac{240/2}{80/(20-2-1)}=25.5$$
+
+```{r}
+F_value <- (240/2) / (80/(20-2-1))
+F_value
+
+pf(F_value, df1 = 2, df2 = 17, lower.tail = FALSE)
+```
+
+When the exam or homework already provides an ANOVA output table, read **Significance F** or the model p-value and compare it with $\alpha$. When you fit a model in R, use `summary(fit_multi)` or `anova(fit_multi)`.
+
+### Testing individual regression coefficients (t tests)
+
+$$H_0:\beta_j=0,\qquad H_A:\beta_j\ne0$$
+
+$$t=\frac{b_j}{SE(b_j)},\qquad df=n-k-1$$
+
+For an illustrative coefficient $b_j=2.4$ with standard error $0.8$ and $df=15$:
+
+$$t=2.4/0.8=3$$
+
+```{r}
+t_value <- 2.4 / 0.8
+
+2 * pt(-abs(t_value), df = 15)
+```
+
+Compare the two-sided p-value with the specified $\alpha$. If the problem supplies a coefficient table, students can use its p-values directly. `summary(lm(...))` reports these two-sided coefficient tests.
+
+### Confidence intervals for coefficients
+
+$$b_j\pm t_{1-\alpha/2,n-k-1}SE(b_j)$$
+
+For the same practice coefficient and standard error:
+
+```{r}
+2.4 + c(-1, 1) * qt(0.975, df = 15) * 0.8
+```
+
+When a fitted model is available, use `confint(fit_multi)`.
+
+## Categorical predictors and reference groups
+
+### Recognizing indicator (dummy) variables
+
+An indicator equals 1 when a category applies and 0 otherwise. Examples include `member` (yes/no), `private` (private/public), or `wood` (wood/other material). A predictor such as height or age is numerical. For a categorical variable with $c$ groups, a regression with an intercept generally uses $c-1$ indicator variables.
+
+### Intercepts and predicted group differences
+
+For a binary indicator $D$:
+
+$$\hat y=b_0+b_1x+b_2D$$
+
+Reference group, $D=0$: $\hat y=b_0+b_1x$.
+
+Indicator group, $D=1$: $\hat y=(b_0+b_2)+b_1x$.
+
+Suppose a practice regression equation is $\hat y=100+4x-12D$:
+
+-   When $D=0$, the intercept is 100.
+-   When $D=1$, the intercept is $100-12=88$.
+-   At the same value of $x$, the $D=1$ group is predicted to be 12 units lower.
+
+```{r}
+100 - 12           # Intercept for D = 1
+(100 + 4*5 - 12) - (100 + 4*5)  # Difference at x = 5
+```
+
+### Fitting a model with an indicator from a table
+
+```{r}
+groups <- read.table(header = TRUE, text = "
+y   x   D
+24   1   0
+28   2   0
+32   3   0
+36   4   0
+21   1   1
+25   2   1
+29   3   1
+33   4   1
+")
+
+model_group <- lm(y ~ x + D, data = groups)
+summary(model_group)
+```
+
+The `D` estimate describes the difference between $D=1$ and $D=0$ holding `x` constant. For a comparison of two nonreference categories, you need the appropriate comparison; the p-value for a category versus the reference does not automatically test a different pair of categories.
+
+### Multiple category indicators
+
+When a categorical variable has more than two categories, we use (k-1) indicator variables, where (k) is the number of categories. One category serves as the reference category and is coded 0 on all indicator variables.
+
+For example: With four categories and category 4 as the reference, include three indicators:
+
+$$\hat y=b_0+b_1x+b_2D_1+b_3D_2+b_4D_3$$
+
+-   Category 4: all three indicators = 0.
+-   Category 3: $D_3=1$, with the other indicators = 0.
+-   Difference (category 3 minus category 4): $b_4$.
+
+For example, if $b_4=-15$, category 3 is predicted to be 15 units below category 4 at the same value of $x$.
+
+```{r}
+-15  # Directly use the supplied indicator coefficient
+```

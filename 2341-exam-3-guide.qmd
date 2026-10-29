@@ -1,263 +1,790 @@
 ---
-title: "exam3"
-format: html
+title: "Exam 3 Study Guide"
+format:
+  html:
+    toc: true
+    toc-location: left
+    toc-title: "Topics"
+    toc-depth: 3
+    css: styles.css
+engine: knitr
 execute:
   eval: false
   warning: false
   message: false
 ---
 
-## Additional Helpful Functions
+## How to use this guide
 
--   `janitor::round_half_up(calculation, round)`
+For each topic, identify what the question is asking, write the appropriate formula, substitute the given information, and check the answer using R. All probability calculations should produce values between 0 and 1.
 
--   `round(calculation, digits = round)`
+### Helpful R functions
+
+| Task | R code | Meaning |
+|------------------------|------------------------|------------------------|
+| Save a number | `mu <- 50` | Store the mean for later calculations |
+| Square root | `sqrt(16)` | Returns 4 |
+| Round | `round(3.14159, 2)` | Returns 3.14 (R's default ties-to-even rule; does NOT match the book) |
+| Round halves upward | `janitor::round_half_up(2.345, 2)` | Returns 2.35 |
+| Normal left-tail probability | `pnorm(x, mean, sd)` | Area to the left of x |
+| Normal right-tail probability | `pnorm(x, mean, sd, lower.tail = FALSE)` | Area to the right of x |
+| Normal percentile | `qnorm(p, mean, sd)` | Value with proportion p to its left |
+| Normal curve height | `dnorm(x, mean, sd)` | Density (NOT a probability at a point) |
+
+R uses `*` for multiplication, `^` for powers, and parentheses to control the order of operations. Assign values before using their names. All code blocks below can be run independently.
+
+### Recognizing the problem
+
+| Clue | Method | Key R function |
+|------------------------|------------------------|------------------------|
+| Continuous values equally likely between a minimum and maximum | Continuous uniform distribution | `punif()`, `qunif()` |
+| A normally distributed **individual observation** | Normal distribution, using $\sigma$ | `pnorm()`, `qnorm()` |
+| Compare bell curves' centers or widths | Mean and standard deviation | `curve(dnorm(...))` |
+| Estimate percentages within 1, 2, or 3 SD of the mean | Empirical rule | `pnorm()` to verify |
+| Average of a random sample of size $n$ | Sampling distribution of $\bar X$, using $\sigma/\sqrt n$ | `pnorm()` with `sd = se` |
+| Find a cutoff given a percentage below it | Inverse normal / percentile | `qnorm()` |
+| Within a specified distance of the mean | Probability between two cutoffs | Subtract two `pnorm()` values |
+| More than a specified distance from the mean | Probability in both tails | `1 -` the between-cutoffs probability |
+
+### Checklist
+
+1.  Identify whether the question concerns a uniform variable, a single normal observation, a graph, the empirical rule, or a sample mean.
+2.  Record the information provided: mean, standard deviation or variance, sample size, cutoff(s), and requested probability.
+3.  Sketch or mentally identify the region: left, right, between, or both tails.
+4.  Write the formula and substitute the values before calculating.
+5.  For a sample mean, calculate the standard error before finding a probability.
+6.  Use `pnorm()` for probability and `qnorm()` for a cutoff or percentile.
+7.  Check that probabilities are between 0 and 1, the standard deviation is positive, and the answer makes sense relative to the mean.
 
 ## Uniform Distribution
 
-### Identification
+### Identifying the distribution
 
-Problem gives:
+A **continuous uniform distribution** describes a variable that can take any value between $a$ and $b$, with equal probability density throughout that interval. The total area under its flat density curve is 1. Here, $a$ is the minimum and $b$ is the maximum, with $a<b$.
 
--   the variable is uniformly distributed
+The probability of an interval is its length divided by the full interval length. Endpoints do not affect probabilities for a continuous distribution.
 
--   values lie between $a$ and $b$
+### Formulas
 
--   every value in the interval is equally likely
+Mean (midpoint):
 
-### Key formulas
-
-Mean:
-
-$$
-\mu = \frac{a+b}{2}
-$$
-
-Standard deviation
-
-$$
-\sigma = \sqrt{\frac{(b-a)^2}{12}}
-$$
-
-Probability to the right of a cutoff:
-
-$$
-P(X > x) = \frac{b-x}{b-a}
-$$
-
-Probability to the left of a cutoff:
-
-$$
-P(X < x) = \frac{x-a}{b-a}
-$$
-
-### Example script
+$$\mu=\frac{a+b}{2}$$
 
 ```{r}
-# mean and standard deviation
+a <- NA
+b <- NA
+
 mu <- (a + b) / 2
-sigma <- sqrt((b - a)^2 / 12)
-
-# probability greater than x
-(b - x) / (b - a)
-
-# probability less than x
-(x - a) / (b - a)
+mu
 ```
 
-## Normal distribution with a single raw score
+Variance and standard deviation:
 
-### Identification
-
-Problem gives:
-
--   a mean and standard deviation
-
--   says that the variable is normally distributed
-
--   asks about a randomly selected observation
-
--   uses $X$ rather than $\bar{x}$
-
-### Key formulas
-
-For a value between two numbers:
-
-$$
-P(a < X < b)
-$$
-
-Standardizing:
-
-$$
-P(a < X < b)
-$$
-
-For a value above a cutoff:
-
-$$
-P(X > x)
-$$
-
-For a value below a cutoff:
-
-$$
-P(X < x)
-$$
-
-For finding a cutoff from a percentile:
-
-$$
-P(X \le x) = p
-$$
-
-For solving for standard deviation:
-
-$$
-z = \frac{x - \mu}{\sigma}\qquad \Rightarrow \qquad\sigma = \frac{x - \mu}{z}
-$$
-
-### Example script 
+$$\sigma^2=\frac{(b-a)^2}{12},\qquad \sigma=\frac{b-a}{\sqrt{12}}$$
 
 ```{r}
-# between two values
-pnorm(upper, mean = mu, sd = sigma) - 
-  pnorm(lower, mean = mu, sd = sigma)
+a <- NA
+b <- NA
 
-# greater than
-1 - pnorm(x, mean = mu, sd = sigma)
+variance <- (b - a)^2 / 12
+variance
 
-# less than
-pnorm(x, mean = mu, sd = sigma)
-
-# cutoff from a percentile
-qnorm(p, mean = mu, sd = sigma)
-
-# solve for sigma
-z <- qnorm(p_left)
-sigma <- (x - mu) / z
+sigma <- sqrt((b - a)^2 / 12)
+sigma
 ```
+
+For a cutoff $x$ between $a$ and $b$:
+
+$$P(X<x)=\frac{x-a}{b-a},\qquad P(X>x)=\frac{b-x}{b-a}$$
+
+```{r}
+x <- NA
+a <- NA
+b <- NA
+
+(x - a) / (b - a)
+
+(b - x) / (b - a)
+```
+
+For two cutoffs within the interval:
+
+$$P(c<X<d)=\frac{d-c}{b-a}$$
+
+```{r}
+a <- NA
+b <- NA
+c <- NA
+d <- NA
+
+(d - c) / (b - a)
+```
+
+### Example: waiting time
+
+Suppose a waiting time is uniformly distributed between 4 and 16 minutes.
+
+**1. Find the mean and standard deviation.**
+
+$$\mu=\frac{4+16}{2}=10\text{ minutes}$$
+
+$$\sigma=\sqrt{\frac{(16-4)^2}{12}}=\sqrt{12}\approx3.46\text{ minutes}$$
+
+**2. Find the probability of waiting less than 7 minutes.** The favorable interval runs from 4 to 7, a length of 3.
+
+$$P(X<7)=\frac{7-4}{16-4}=\frac{3}{12}=0.25$$
+
+```{r}
+a <- 4
+b <- 16
+
+(7 - a) / (b - a)
+
+punif(7, min = a, max = b)
+```
+
+**3. Find the probability of waiting between 7 and 13 minutes.**
+
+$$P(7<X<13)=\frac{13-7}{16-4}=\frac{6}{12}=0.50$$
+
+```{r}
+a <- 4
+b <- 16
+
+(13 - 7) / (b - a)
+
+punif(13, min = a, max = b) - punif(7, min = a, max = b)
+```
+
+**Check:** For a cutoff outside the interval, the probability is 0 or 1 as appropriate. `punif()` handles those cases automatically.
+
+## Normal Distribution: Individual Observations
+
+### Recognizing a normal probability question
+
+A normal distribution is symmetric and bell-shaped, described by its mean $\mu$ (center) and standard deviation $\sigma$ (spread). A question about **one randomly selected observation** uses $X$ and the original population standard deviation $\sigma$.
+
+The probability of a range is the area under the normal curve over that range. A single exact value has probability 0 for a continuous variable.
+
+### Standardizing with a z-score
+
+$$z=\frac{x-\mu}{\sigma}$$
+
+```{r}
+mu    <- NA
+sigma <- NA
+x     <- NA
+
+z <- (x - mu) / sigma
+z
+```
+
+The z-score tells us how many standard deviations the observation is above (positive) or below (negative) the mean. To convert a z-score back into an original measurement:
+
+$$x=\mu+z\sigma$$
+
+```{r}
+mu    <- NA
+sigma <- NA
+z     <- NA
+
+# By standardizing first
+x <- mu + (z * sigma)
+x
+```
+
+For a normal variable, standardizing allows us to use the **standard normal distribution**, which has mean 0 and standard deviation 1.
+
+### Left-tail, right-tail, and between-values probabilities
+
+Suppose $X$ is normally distributed with $\mu=70$ and $\sigma=8$.
+
+**1. Probability below 78:**
+
+$$z=\frac{78-70}{8}=1$$
+
+$$P(X<78)=P(Z<1)\approx0.8413$$
+
+```{r}
+mu    <- NA
+sigma <- NA
+x     <- NA
+
+# By standardizing first
+z <- (x - mu) / sigma
+pnorm(z)
+
+# Directly with the original units
+pnorm(x, mean = mu, sd = sigma)
+```
+
+**2. Probability above 78:** Use the complement because the entire area is 1.
+
+$$P(X>78)=1-P(X<78)=1-0.8413=0.1587$$
+
+```{r}
+mu    <- NA
+sigma <- NA
+x     <- NA
+
+# By standardizing first
+z <- (x - mu) / sigma
+1 - pnorm(z)
+
+# Directly with the original units
+1 - pnorm(x, mean = mu, sd = sigma)
+```
+
+**3. Probability between 66 and 78:** Subtract the area to the left of the lower cutoff from the area to the left of the upper cutoff.
+
+$$z_{66}=\frac{66-70}{8}=-0.5,\qquad z_{78}=1$$
+
+$$P(66<X<78)=P(Z<1)-P(Z<-0.5)$$
+
+$$\approx0.8413-0.3085=0.5328$$
+
+```{r}
+mu    <- NA
+sigma <- NA
+x1    <- NA
+x2    <- NA
+
+# By standardizing first
+z <- (x - mu) / sigma
+pnorm(z)
+
+# Between two values
+pnorm(x1, mean = mu, sd = sigma) - pnorm(x2, mean = mu, sd = sigma)
+```
+
+### Finding a cutoff from a percentile
+
+A percentile question gives a **probability** and asks for the **measurement**. If 90% of observations fall below a cutoff, the left-tail probability is $p=0.90$.
+
+$$P(X<x)=0.90,\qquad x=\mu+z_{0.90}\sigma$$
+
+For $\mu=70$ and $\sigma=8$, $z_{0.90}\approx1.2816$:
+
+$$x=70+(1.2816)(8)\approx80.25$$
+
+```{r}
+mu    <- 70
+sigma <- 8
+p     <- 0.90
+
+# Formula-based approach
+z <- qnorm(p)
+x <- mu + z * sigma
+x
+
+# Direct function
+qnorm(p, mean = mu, sd = sigma)
+```
+
+**Pay attention to the direction:** If 10% is *above* a cutoff, 90% is *below* it. Use `qnorm(0.90, ...)`, or `qnorm(0.10, ..., lower.tail = FALSE)`.
+
+### Solving for the standard deviation
+
+When the mean, a cutoff, and the percentage below that cutoff are known, first find the corresponding z-score:
+
+$$z=\frac{x-\mu}{\sigma}\quad\Rightarrow\quad\sigma=\frac{x-\mu}{z}$$
+
+```{r}
+sigma <- (x - mu() / z
+```
+
+**Example:** A normal variable has mean 50, and 84.13% of observations are below 56. Since the percentile corresponds approximately to $z=1$:
+
+$$\sigma\approx\frac{56-50}{1}=6$$
+
+```{r}
+mu      <- 50
+x       <- 56
+p_left  <- .8413 
+z       <- qnorm(p_left)
+
+sigma   <- (x - mu) / z
+sigma
+```
+
+The standard deviation must be positive. Check that the cutoff and percentile are on consistent sides of the mean. A percentile of 50% provides no information about the standard deviation because its z-score is 0.
 
 ## Graphs of Normal Distributions
 
-### Identification
+### What the mean and standard deviation tell us
 
-Conceptual problems comparing:
+-   The **mean** ($\mu$) locates the center and highest point of a normal curve.
+-   The **standard deviation** ($\sigma$) describes its horizontal spread. Larger SD means a wider, lower curve; smaller SD means a narrower, taller curve.
+-   Normal curves always enclose a total area of 1, regardless of their center or spread.
 
--   centers of the curves
+### Visual example 1: Same mean, different standard deviations
 
--   width/spread of the curves
+Both distributions below have mean 50. Compare the width and height of the two curves. The taller curve has the **smaller** standard deviation.
 
--   whether means are the same or different
+```{r}
+#| eval: true
+#| echo: false
+#| fig-height: 4
+#| fig-width: 7
+x <- seq(20, 80, length.out = 800)
+y_narrow <- dnorm(x, mean = 50, sd = 5)
+y_wide <- dnorm(x, mean = 50, sd = 10)
+plot(x, y_narrow, type = 'l', lwd = 2,
+     ylim = c(0, max(y_narrow) * 1.12),
+     xlab = 'Observed value', ylab = 'Density',
+     main = 'Equal means, different standard deviations')
+lines(x, y_wide, lwd = 2, lty = 2)
+abline(v = 50, col = 'grey65', lty = 3)
+legend('topright', c('Mean 50, SD 5 (narrower)',
+                     'Mean 50, SD 10 (wider)'),
+       lty = c(1, 2), lwd = 2, bty = 'n')
+```
 
--   whether standard deviations are the same or different
+**How to interpret the graph:** The highest points line up at 50, indicating equal means. The dashed distribution extends farther to either side, so it has greater variability. Its peak is lower because the area under each curve must still equal 1.
 
-### Key ideas
+### Visual example 2: Different means, same standard deviation
 
-$$
-\text{Different centers} \Rightarrow \text{different means}\\
-\text{Wider/flatter curve} \Rightarrow \text{larger standard deviation}\\
-\text{Narrower/taller curve} \Rightarrow \text{smaller standard deviation}
-$$
+The next two distributions have SD 6, but their means are 42 and 58.
+
+```{r}
+#| eval: true
+#| echo: false
+#| fig-height: 4
+#| fig-width: 7
+x <- seq(20, 80, length.out = 800)
+y_left <- dnorm(x, mean = 42, sd = 6)
+y_right <- dnorm(x, mean = 58, sd = 6)
+plot(x, y_left, type = 'l', lwd = 2,
+     ylim = c(0, max(y_left) * 1.12),
+     xlab = 'Observed value', ylab = 'Density',
+     main = 'Different means, equal standard deviations')
+lines(x, y_right, lwd = 2, lty = 2)
+abline(v = c(42, 58), col = 'grey65', lty = 3)
+legend('topright', c('Mean 42, SD 6', 'Mean 58, SD 6'),
+       lty = c(1, 2), lwd = 2, bty = 'n')
+```
+
+**How to interpret the graph:** The peaks occur at different horizontal positions, indicating different means. The two curves have matching widths and heights, consistent with equal standard deviations. If values are shown on the horizontal axis, subtract the two centers to find how far apart the means are.
+
+### Check your understanding
+
+1.  Two curves share a peak location, but one is flatter. Which parameter differs? **Standard deviation.**
+2.  Two curves have equal widths, but one is shifted to the right. Which parameter differs? **Mean.**
+3.  A curve becomes narrower while its center remains fixed. What happens to its peak height? **It increases.**
 
 ## Empirical Rule
 
-### Identification
+### Approximate areas in a normal distribution
 
-Problem shows:
+For a normal distribution, approximately:
 
--   a normal curve
+$$P(\mu-\sigma<X<\mu+\sigma)\approx0.68$$
 
--   shaded regions
+$$P(\mu-2\sigma<X<\mu+2\sigma)\approx0.95$$
 
--   labels involving 𝜇, 𝜇 + 𝜎, 𝜇 + 2𝜎, 𝜇 + 3𝜎
+$$P(\mu-3\sigma<X<\mu+3\sigma)\approx0.997$$
 
-### Key ideas
+These are **approximations**. Use `pnorm()` when an exact normal-model probability is requested.
 
-$$
-68\% \text{ is within } \mu \pm \sigma\\
-95\% \text{ is within } \mu \pm 2\sigma\\
-99.7\% \text{ is within } \mu \pm 3\sigma
-$$
+### Visual example: Reading the standard-deviation labels
 
-### Supporting Script
+The center is $\mu$. Moving one tick to the right gives $\mu+\sigma$, two ticks gives $\mu+2\sigma$, and three ticks gives $\mu+3\sigma$. Moving left gives the corresponding negative offsets.
 
 ```{r}
-curve(dnorm(x), from = -4, to = 4)
-abline(v = c(0, 1, 2, 3), lty = 2)
+#| eval: true
+#| echo: false
+#| fig-height: 4.5
+#| fig-width: 8
+
+# Standard normal distribution
+x <- seq(-3.5, 3.5, length.out = 1000)
+y <- dnorm(x)
+
+# Leave room below the curve for brackets
+par(mar = c(5, 2, 3, 1))
+
+plot(x, y,
+     type = "n",
+     xlim = c(-3.5, 3.5),
+     ylim = c(-0.18, 0.46),
+     xaxt = "n",
+     yaxt = "n",
+     xlab = "",
+     ylab = "",
+     main = "The Empirical Rule",
+     bty = "n")
+
+# Function to shade an interval
+shade_region <- function(lower, upper, color) {
+  xx <- seq(lower, upper, length.out = 500)
+  polygon(c(lower, xx, upper),
+          c(0, dnorm(xx), 0),
+          col = color, border = NA)
+}
+
+# Shade intervals from widest to narrowest
+shade_region(-3, 3, "#E1EAF4")
+shade_region(-2, 2, "#A9C7E4")
+shade_region(-1, 1, "#6099CF")
+
+# Draw the normal curve
+lines(x, y, lwd = 2)
+
+# Horizontal baseline
+abline(h = 0, col = "grey50")
+
+# Standard deviation labels
+axis(1, at = -3:3,
+     pos = 0,
+     labels = c(
+       expression(mu - 3*sigma),
+       expression(mu - 2*sigma),
+       expression(mu - sigma),
+       expression(mu),
+       expression(mu + sigma),
+       expression(mu + 2*sigma),
+       expression(mu + 3*sigma)
+     ),
+     tick = FALSE,
+     padj = 0.5)
+
+# Function to draw interval brackets
+add_bracket <- function(lower, upper, y_pos, label) {
+
+  # Horizontal bracket
+  segments(lower, y_pos, upper, y_pos,
+           lwd = 1.5)
+
+  # Vertical ends
+  segments(lower, y_pos, lower, y_pos + 0.008,
+           lwd = 1.5)
+  segments(upper, y_pos, upper, y_pos + 0.008,
+           lwd = 1.5)
+
+  # Percentage label
+  text((lower + upper) / 2,
+       y_pos - 0.016,
+       label,
+       cex = 0.95)
+}
+
+# # Brackets for cumulative intervals
+# add_bracket(-1, 1, -0.060, "68%")
+# add_bracket(-2, 2, -0.105, "95%")
+# add_bracket(-3, 3, -0.150, "99.7%")
+
+# Legend
+legend("topright",
+       legend = c(
+         "Within 1 SD: 68%",
+         "Within 2 SD: 95%",
+         "Within 3 SD: 99.7%"
+       ),
+       fill = c("#6099CF", "#A9C7E4", "#E1EAF4"),
+       border = NA,
+       bty = "n",
+       cex = 0.9)
 ```
 
-## Sampling distribution of the mean $\bar{X}$
+**Reading a shaded area:** A diagram shading from the center to $\mu+2\sigma$ represents approximately 47.5% of all observations, because one half of the 95% central area lies to the right of the mean. The right tail beyond $\mu+2\sigma$ contains approximately 2.5%. Similarly, the area from the mean to $\mu+3\sigma$ is approximately 49.85%, leaving about 0.15% in the right tail.
 
-### Identification
+These are approximations. Use `pnorm()` when an exact normal-model probability is requested.
 
-Problem gives:
+### Example
 
--   “sample mean”
+Suppose $\mu=100$ and $\sigma=15$.
 
--   “a random sample of $n$”
+-   About 68% of observations fall between $100-15=85$ and $100+15=115$.
+-   About 95% fall between $100-30=70$ and $100+30=130$.
+-   About 99.7% fall between $100-45=55$ and $100+45=145$.
 
--   “what is the probability that the sample mean...”
-
--   “sampling distribution”
-
-### Key formulas
-
-Mean of the sampling distribution:
-
-$$
-\mu_{\bar{X}} = \mu
-$$
-
-Standard deviation of the sampling distribution, also called the standard error:
-
-$$
-\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}
-$$
-
-If variance is given first:
-
-$$
-\sigma = \sqrt{\text{variance}}\\
-\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}
-$$
-
-Probability forms:
-
-$$
-P(\bar{X} < x)\\
-P(\bar{X} > x)\\
-P\bigl(|\bar{X} - \mu| < a\bigr)\\
-P\bigl(|\bar{X} - \mu| > a\bigr)
-$$
-
-Expanded interval forms:
-
-$$
-P(\mu - a < \bar{X} < \mu + a)\\
-P(\bar{X} < \mu - a) + P(\bar{X} > \mu + a)
-$$
-
-### Example script
+The normal curve is symmetric. About 34% lies between the mean and one SD above it, and about 2.5% lies above two SDs.
 
 ```{r}
-# if variance is given
-sigma <- sqrt(variance)
+mu    <- 100
+sigma <- 15
 
-# standard error
+# Verify the empirical rule with normal probabilities
+pnorm(mu + sigma, mu, sigma)   - pnorm(mu - sigma, mu, sigma)
+pnorm(mu + 2*sigma, mu, sigma) - pnorm(mu - 2*sigma, mu, sigma)
+pnorm(mu + 3*sigma, mu, sigma) - pnorm(mu - 3*sigma, mu, sigma)
+
+# Right tail beyond 2 standard deviations
+pnorm(mu + 2*sigma, mu, sigma, lower.tail = FALSE)
+
+curve(dnorm(x, mean = mu, sd = sigma),
+      from = mu - 4*sigma, to = mu + 4*sigma,
+      xlab = "Value", ylab = "Density", main = "Empirical rule")
+abline(v = mu + (-3:3)*sigma, lty = 2, col = "grey60")
+```
+
+### Example: Locate an observation on a normal curve
+
+Suppose an observation is $X=65$ in a population with mean $\mu=50$ and standard deviation $\sigma=5$. Where should the observation be placed on a normal curve?
+
+**Step 1. Compute its z-score.**
+
+$$z=\frac{x-\mu}{\sigma}=\frac{65-50}{5}=3$$
+
+```{r}
+z <- (x - mu) / sigma
+z
+```
+
+**Step 2. Interpret the sign and magnitude.**
+
+The positive value means the observation lies **to the right** of the mean. A z-score of 3 means it is **three standard deviations above** the mean, near the right tail.
+
+**Step 3. Check its location on the curve.**
+
+```{r}
+#| echo: false
+#| eval: true
+#| fig-width: 7
+#| fig-height: 4
+mu <- 50
+sigma <- 5
+x_value <- 65
+curve(dnorm(x, mean = mu, sd = sigma), from = 30, to = 70,
+      lwd = 2, xlab = 'Observed value', ylab = 'Density',
+      main = 'Locating an observation using a z-score')
+abline(v = mu, lty = 2, col = 'grey55')
+abline(v = x_value, lwd = 2, lty = 3)
+axis(1, at = c(mu, x_value), labels = c('Mean = 50', 'X = 65'),
+     tick = TRUE, line = 1)
+```
+
+```{r}
+mu      <- 50
+sigma   <- 5
+x       <- 65
+
+z <- (x - mu) / sigma
+z
+```
+
+## Sampling Distribution of the Sample Mean
+
+### Recognizing a sample-mean question
+
+If a question concerns the **average of** $n$ randomly selected observations, it concerns $\bar X$, the sample mean. Repeated random samples produce different sample means, forming a sampling distribution.
+
+The center of that sampling distribution is the population mean:
+
+$$\mu_{\bar X}=\mu$$
+
+For independent observations with population standard deviation $\sigma$, its standard deviation (the **standard error**) is:
+
+$$\sigma_{\bar X}=SE=\frac{\sigma}{\sqrt n}$$
+
+```{r}
 se <- sigma / sqrt(n)
+se
+```
 
-# less than
-pnorm(xbar, mean = mu, sd = se)
+A larger sample size reduces the standard error. The population standard deviation $\sigma$ describes individual observations, while $SE$ describes the variability of sample means.
 
-# greater than
-1 - pnorm(xbar, mean = mu, sd = se)
+**When is a normal calculation appropriate?** If the population distribution is normal, the sample mean is normal for any sample size. For sufficiently large independent samples, the central limit theorem often makes the sampling distribution approximately normal even when the population is not normal. The approximation depends on the population shape and sample size.
 
-# within a distance of mu
-pnorm(mu + amount, mean = mu, sd = se) -
-  pnorm(mu - amount, mean = mu, sd = se)
+### Example: a sample average
 
-# greater than a distance from mu
-1 - (pnorm(mu + amount, mean = mu, sd = se) -
-       pnorm(mu - amount, mean = mu, sd = se))
+Suppose a population has mean $\mu=60$ and standard deviation $\sigma=12$. Consider independent random samples of $n=36$.
+
+**1. Find the mean and standard error of** $\bar X$.
+
+$$\mu_{\bar X}=60$$
+
+$$SE=\frac{12}{\sqrt{36}}=\frac{12}{6}=2$$
+
+```{r}
+mu    <- 60
+sigma <- 12
+n     <- 36
+
+se    <- sigma / sqrt(n)
+se
+```
+
+**2. Find the probability that a sample mean is below 63.**
+
+$$z=\frac{63-60}{2}=1.5$$
+
+$$P(\bar X<63)=P(Z<1.5)\approx0.9332$$
+
+```{r}
+# Standardize first
+z <- (63 - mu) / se
+pnorm(z)
+
+# Directly using the sampling distribution
+pnorm(63, mean = mu, sd = se)
+```
+
+**3. Find the probability that a sample mean is between 58 and 62.**
+
+$$z_{58}=\frac{58-60}{2}=-1,\qquad z_{62}=\frac{62-60}{2}=1$$
+
+$$P(58<\bar X<62)=P(-1<Z<1)\approx0.6827$$
+
+```{r}
+# Directly using the sampling distribution
+pnorm(62, mean = mu, sd = se) -   pnorm(58, mean = mu, sd = se)
+```
+
+### If the population variance is given
+
+Variance is the **square** of standard deviation. If $\sigma^2=144$, then $\sigma=\sqrt{144}=12$.
+
+$$SE=\sqrt{\frac{\sigma^2}{n}}=\frac{\sqrt{144}}{\sqrt{36}}=2$$
+
+```{r}
+variance <- 144
+n        <- 36
+sigma    <- sqrt(variance)
+
+se       <- sigma / sqrt(n)
+se
+
+# Equivalent calculation directly from the variance
+sqrt(variance / n)
+```
+
+### Within or farther than a distance from the mean
+
+“Within $a$ units of the mean” describes an interval:
+
+$$P(|\bar X-\mu|<a)=P(\mu-a<\bar X<\mu+a)$$
+
+```{r}
+#| eval: true
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4.5
+
+mu <- 60
+se <- 2
+a  <- 3
+
+lower <- mu - a
+upper <- mu + a
+
+x <- seq(mu - 4*se, mu + 4*se, length.out = 1000)
+y <- dnorm(x, mean = mu, sd = se)
+
+plot(x, y,
+     type = "n",
+     main = "Within a Distance of the Mean",
+     xlab = "Sample mean",
+     ylab = "",
+     yaxt = "n",
+     xaxt = "n",
+     bty = "n")
+
+# Shade the middle region
+xx <- seq(lower, upper, length.out = 400)
+polygon(c(lower, xx, upper),
+        c(0, dnorm(xx, mean = mu, sd = se), 0),
+        col = "#89B4DB", border = NA)
+
+lines(x, y, lwd = 2)
+abline(v = c(lower, mu, upper), lty = c(2, 1, 2), col = c("grey50", "black", "grey50"))
+
+axis(1, at = c(lower, mu, upper), labels = c("57", expression(mu), "63"))
+text(mu, max(y)*0.55, "Within 3 units", cex = 1.1)
+```
+
+“More than $a$ units from the mean” includes **both tails**:
+
+$$P(|\bar X-\mu|>a)=1-P(\mu-a<\bar X<\mu+a)$$
+
+```{r}
+#| eval: true
+#| echo: false
+#| fig-width: 8
+#| fig-height: 4.5
+
+mu <- 60
+se <- 2
+a  <- 3
+
+lower <- mu - a
+upper <- mu + a
+
+x <- seq(mu - 4*se, mu + 4*se, length.out = 1000)
+y <- dnorm(x, mean = mu, sd = se)
+
+plot(x, y,
+     type = "n",
+     main = "More Than a Distance from the Mean",
+     xlab = "Sample mean",
+     ylab = "",
+     yaxt = "n",
+     xaxt = "n",
+     bty = "n")
+
+# Shade left tail
+xx_left <- seq(min(x), lower, length.out = 400)
+polygon(c(min(x), xx_left, lower),
+        c(0, dnorm(xx_left, mean = mu, sd = se), 0),
+        col = "#E9A46A", border = NA)
+
+# Shade right tail
+xx_right <- seq(upper, max(x), length.out = 400)
+polygon(c(upper, xx_right, max(x)),
+        c(0, dnorm(xx_right, mean = mu, sd = se), 0),
+        col = "#E9A46A", border = NA)
+
+lines(x, y, lwd = 2)
+abline(v = c(lower, mu, upper), lty = c(2, 1, 2), col = c("grey50", "black", "grey50"))
+
+axis(1, at = c(lower, mu, upper), labels = c("57", expression(mu), "63"))
+text(mu, max(y)*0.55, "Both tails", cex = 1.1)
+```
+
+For $\mu=60$, $SE=2$, and $a=3$, the central interval is 57 to 63.
+
+```{r}
+mu     <- 60
+sigma  <- 12
+n      <- 36
+amount <- 3
+se     <- sigma / sqrt(n)
+
+# Within 3 units of the mean
+within <- pnorm(mu + amount, mean = mu, sd = se) - 
+              pnorm(mu - amount, mean = mu, sd = se)
+within
+
+# More than 3 units away, in either direction
+outside <- 1 - within
+outside
+
+# Equivalent: add the two tails
+pnorm(mu - amount, mean = mu, sd = se) + 
+    pnorm(mu + amount, mean = mu, sd = se, lower.tail = FALSE)
+```
+
+### Individual observation or sample mean?
+
+|   | Individual observation ($X$) | Sample mean ($\bar X$) |
+|----|----|----|
+| Look for | One randomly selected observation | Average of a sample of \\(n\\) observations |
+| Standard deviation to use | $\sigma$ | $\dfrac{\sigma}{\sqrt n}$ |
+| Z-score | $\dfrac{x-\mu}{\sigma}$ | $\dfrac{\bar x-\mu}{\sigma/\sqrt n}$ |
+| Include in R Function | `sd = sigma` | `sd = sigma / sqrt(n)` |
+
+Remember: When calculating probabilities for sample means, use the standard error in `pnorm()`.
+
+Using the same population ($\mu=60$, $\sigma=12$), the probability of an **individual** observation exceeding 63 uses `sd = 12`. The probability of the **average of 36 observations** exceeding 63 uses `sd = 2`.
+
+```{r}
+mu    <- 60
+sigma <- 12
+n     <- 36
+
+# One observation
+pnorm(63, mean = mu, sd = sigma, lower.tail = FALSE)
+
+# Average of 36 observations
+pnorm(63, mean = mu, sd = sigma / sqrt(n), lower.tail = FALSE)
 ```
