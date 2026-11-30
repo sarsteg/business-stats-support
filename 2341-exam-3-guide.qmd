@@ -21,7 +21,7 @@ For each topic, identify what the question is asking, write the appropriate form
 ### Helpful R functions
 
 | Task | R code | Meaning |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Save a number | `mu <- 50` | Store the mean for later calculations |
 | Square root | `sqrt(16)` | Returns 4 |
 | Round | `round(3.14159, 2)` | Returns 3.14 (R's default ties-to-even rule; does NOT match the book) |
@@ -36,7 +36,7 @@ R uses `*` for multiplication, `^` for powers, and parentheses to control the or
 ### Recognizing the problem
 
 | Clue | Method | Key R function |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Continuous values equally likely between a minimum and maximum | Continuous uniform distribution | `punif()`, `qunif()` |
 | A normally distributed **individual observation** | Normal distribution, using $\sigma$ | `pnorm()`, `qnorm()` |
 | Compare bell curves' centers or widths | Mean and standard deviation | `curve(dnorm(...))` |

@@ -1,6 +1,5 @@
 ---
 title: "Unit 3 Study Guide: Regression"
-subtitle: "General problem types, formulas, and R methods"
 format:
   html:
     toc: true
@@ -21,7 +20,7 @@ The examples below use **practice values that are separate from the exam**. Each
 ### Quick R reference
 
 | If the question gives you... | Use... |
-|----------------------------------|--------------------------------------|
+|----|----|
 | A regression equation and predictor values | Substitute numbers using R arithmetic |
 | A coefficient table | Read estimates and p-values; calculate from supplied values |
 | Rows of observations to fit a model | `read.table()` or `data.frame()` then `lm()` |
@@ -38,7 +37,7 @@ The examples below use **practice values that are separate from the exam**. Each
 ### Reading Regression Ouput
 
 | Output | What students should look for |
-|--------------------|----------------------------------------------------|
+|----|----|
 | Estimate | The coefficient used to construct the regression equation |
 | Standard Error | The estimated uncertainty associated with a coefficient |
 | t value | The test statistic for an individual coefficient |

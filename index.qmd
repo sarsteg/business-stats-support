@@ -33,4 +33,5 @@ Select the study guide for your course and exam.
 
 [**Exam 3 Study Guide**](3341-exam-3-guide.qmd){.btn .btn-info .btn-lg}
 
-More study guides will be added as they become available.
+[**Exam 4 Study Guide**](3341-exam-4-guide.qmd){.btn .btn-info .btn-lg}
+

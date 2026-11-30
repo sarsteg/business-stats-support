@@ -1,0 +1,852 @@
+---
+title: "Unit 4 Study Guide: Forecasting and Chi-Square"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+## How to use this guide
+
+Identify the type of problem, select the appropriate formula, and use
+the corresponding R example. All worked examples use independently
+chosen practice data. Each R template is self-contained: copy the block,
+replace the example inputs marked with comments, and run it. Templates
+are not executed when this guide is rendered. Keep full precision during
+calculations and round only the final answer as requested.
+
+### Quick R reference
+
+| If the question asks for... | Use... |
+|------------------------------------|------------------------------------|
+| Simple moving average | `mean(tail(actual, k))` |
+| Weighted moving average | `sum(values * weights)` |
+| Simple or adjusted exponential smoothing | Update the forecast sequentially |
+| Forecast accuracy | `mean(error^2)`, `sum(abs(error))/sum(actual)` |
+| Seasonal regression coefficients | `coef(lm(y ~ quarter + time, data = dat))` |
+| Sample variance or standard deviation | `var(x)`, `sd(x)` |
+| Right-tail chi-square critical value | `qchisq(1 - alpha, df)` |
+| Right-tail chi-square probability | `pchisq(stat, df, lower.tail = FALSE)` |
+| Goodness of fit (one categorical variable) | `chisq.test(observed, p = probabilities)` |
+| Association (two categorical variables) | `chisq.test(observed, correct = FALSE)` |
+
+## Time Series Patterns
+
+A time series contains observations recorded in chronological order.
+Forecasting uses available information to estimate future observations.
+
+| Pattern | What to look for |
+|------------------------------------|------------------------------------|
+| Constant level | Values fluctuate around a stable average |
+| Linear positive or negative trend | Sustained increase or decrease at an approximately constant rate |
+| Exponential trend | Increasingly rapid growth or decline |
+| Damped trend | Growth or decline gradually levels off |
+| Seasonality | Repeating pattern at a fixed interval, such as every 12 months |
+| Cyclical variation | Longer-term rises and falls without a fixed seasonal interval |
+| Random variation | Irregular fluctuations without a clear systematic pattern |
+
+A stationary series has a stable level and variability over time (and
+stable dependence structure). A trend or changing seasonal mean
+indicates nonstationarity. Several patterns can occur together.
+
+```{r}
+#| echo: false
+# Compare four illustrative patterns
+t <- 1:24
+set.seed(42)
+old <- par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
+plot(t, 30 + 2*t, type = "o", main = "Positive trend", ylab = "Value")
+plot(t, rep(c(25, 40, 55, 35), 6), type = "o",
+     main = "Seasonality (every 4 periods)", ylab = "Value")
+plot(t, 50 + 10*sin(t/3), type = "o", main = "Longer cycle", ylab = "Value")
+plot(t, 50 + rnorm(24, 0, 5), type = "o", main = "Random variation", ylab = "Value")
+par(old)
+```
+
+When interpreting a graph, look at the overall direction and whether
+peaks and valleys repeat regularly. A single rise or fall is
+insufficient to establish a recurring pattern.
+
+## Moving Averages
+
+### Simple moving average (SMA)
+
+Use the most recent $k$ actual observations, giving each equal weight.
+
+$$F_{t+1}=\frac{D_t+D_{t-1}+\cdots+D_{t-k+1}}{k}$$
+
+$D_t$ is the actual value for period $t$ and $F_{t+1}$ is the forecast
+for the next period.
+
+**Example:** Forecast July using a 3-month SMA.
+
+| Month    | Actual sales |
+|----------|-------------:|
+| February |           90 |
+| March    |          105 |
+| April    |          120 |
+| May      |          135 |
+| June     |          150 |
+
+$$F_{\text{July}}=\frac{120+135+150}{3}=135$$
+
+```{r}
+actual <- c(90, 105, 120, 135, 150)
+k <- 3
+recent <- tail(actual, k)
+sum(recent) / k
+mean(recent)
+```
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(90, 105, 120, 135, 150) # replace: oldest to newest
+k <- 3 # replace: number of periods
+mean(tail(actual, k))
+```
+
+### Weighted moving average (WMA)
+
+$$F_{t+1}=w_1D_t+w_2D_{t-1}+\cdots+w_kD_{t-k+1}$$
+
+Weights are nonnegative and sum to 1. Match the weights to the periods
+in the order specified by the question.
+
+**Example:** Use the same sales data with weights 0.5, 0.3, 0.2, from
+most recent to least recent.
+
+$$F_{\text{July}}=0.5(150)+0.3(135)+0.2(120)=139.5$$
+
+```{r}
+values <- rev(tail(actual, 3)) # newest first
+weights <- c(0.5, 0.3, 0.2)
+values * weights
+sum(values * weights)
+```
+
+For a four-period forecast, select four values and four weights. Do not
+divide the weighted sum by the number of periods.
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(90, 105, 120, 135, 150) # replace: oldest to newest
+weights <- c(.5, .3, .2) # replace: newest to oldest
+k <- length(weights)
+values <- rev(tail(actual, k))
+stopifnot(length(values) == k, abs(sum(weights)-1) < 1e-8)
+sum(values * weights)
+```
+
+### Forecasting multiple periods
+
+If July's actual value is unavailable, use the July forecast in the
+window for August. Repeat as needed.
+
+```{r}
+july <- mean(tail(actual, 3))
+august <- mean(tail(c(actual, july), 3))
+c(july = july, august = august)
+```
+
+A naive forecast uses the last actual value: $F_{t+1}=D_t$. A larger SMA
+window smooths fluctuations more but responds more slowly to changes.
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(90, 105, 120, 135, 150) # replace
+k <- 3 # replace
+h <- 2 # replace: number of future periods
+for (i in seq_len(h)) {
+  actual <- c(actual, mean(tail(actual, k)))
+}
+tail(actual, h)
+```
+
+## Exponential Smoothing
+
+### Simple exponential smoothing
+
+$$F_{t+1}=\alpha D_t+(1-\alpha)F_t$$
+
+$\alpha$ is the smoothing constant between 0 and 1. A larger value
+responds more strongly to recent actual observations.
+
+**Example:** Actual demand for four periods is 100, 120, 110, and 130.
+Use $\alpha=0.30$ and initialize the first forecast to 100.
+
+$$F_2=0.30(100)+0.70(100)=100$$ $$F_3=0.30(120)+0.70(100)=106$$
+
+Continue through the final observed period to obtain the next forecast.
+
+```{r}
+actual <- c(100, 120, 110, 130)
+alpha <- 0.30
+forecast <- numeric(length(actual) + 1)
+forecast[1] <- actual[1]
+for (i in seq_along(actual)) {
+  forecast[i + 1] <- alpha * actual[i] + (1-alpha) * forecast[i]
+}
+data.frame(period = 1:5, actual = c(actual, NA), forecast)
+```
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(100, 120, 110, 130) # replace: oldest to newest
+alpha <- .30 # replace
+F <- numeric(length(actual) + 1)
+F[1] <- actual[1] # change if instructed
+for (i in seq_along(actual)) {
+  F[i+1] <- alpha*actual[i] + (1-alpha)*F[i]
+}
+F
+tail(F, 1)
+```
+
+### Adjusted exponential smoothing (with trend)
+
+Use the three equations in this order:
+
+$$F_{t+1}=\alpha D_t+(1-\alpha)AF_t$$
+$$T_{t+1}=T_t+\beta(F_{t+1}-AF_t)$$ $$AF_{t+1}=F_{t+1}+T_{t+1}$$
+
+$F$ is the baseline forecast, $T$ is the trend, $AF$ is the adjusted
+forecast, and $\beta$ controls trend smoothing.
+
+**Example:** Use the same observations, $\alpha=.30$, $\beta=.20$,
+initial trend 5, and initial baseline equal to the first actual minus
+the initial trend.
+
+Initially $F_1=95$, $T_1=5$, and $AF_1=100$. For period 2:
+
+$$F_2=.30(100)+.70(100)=100$$ $$T_2=5+.20(100-100)=5$$
+$$AF_2=100+5=105$$
+
+```{r}
+alpha <- .30
+beta <- .20
+baseline <- trend <- adjusted <- numeric(length(actual) + 1)
+trend[1] <- 5
+baseline[1] <- actual[1] - trend[1]
+adjusted[1] <- baseline[1] + trend[1]
+for (i in seq_along(actual)) {
+  baseline[i+1] <- alpha * actual[i] + (1-alpha) * adjusted[i]
+  trend[i+1] <- trend[i] + beta * (baseline[i+1] - adjusted[i])
+  adjusted[i+1] <- baseline[i+1] + trend[i+1]
+}
+data.frame(period = 1:5, actual = c(actual, NA),
+           baseline, trend, adjusted)
+```
+
+Use the initialization specified in the question. The final adjusted
+forecast includes the trend.
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(100, 120, 110, 130) # replace
+alpha <- .30 # replace
+beta <- .20 # replace
+initial_trend <- 5 # replace
+F <- T <- AF <- numeric(length(actual) + 1)
+T[1] <- initial_trend
+F[1] <- actual[1] - T[1] # change if instructed
+AF[1] <- F[1] + T[1]
+for (i in seq_along(actual)) {
+  F[i+1] <- alpha*actual[i] + (1-alpha)*AF[i]
+  T[i+1] <- T[i] + beta*(F[i+1]-AF[i])
+  AF[i+1] <- F[i+1] + T[i+1]
+}
+data.frame(F, T, AF)
+tail(AF, 1)
+```
+
+## Forecast Accuracy
+
+### Formulas
+
+Let $e_t=D_t-F_t$ be the forecast error and $n$ the number of periods
+with both an actual and forecast value.
+
+| Measure | Formula | Interpretation |
+|------------------------|------------------------|------------------------|
+| MAD | $\sum \lvert e_t\rvert/n$ | Average absolute error |
+| MAPE | $(100/n)\sum \lvert e_t\rvert/D_t$ | Average percentage error |
+| MAPD | $100\sum \lvert e_t\rvert/\sum D_t$ | Total absolute error relative to total actual demand |
+| MSE | $\sum e_t^2/n$ | Average squared error |
+| Cumulative error | $\sum e_t$ | Net signed error |
+| Tracking signal | $\sum e_t/MAD$ | Possible forecast bias |
+
+Positive errors indicate underforecasting; negative errors indicate
+overforecasting. Lower MAD, MAPE, MAPD and MSE indicate better accuracy
+when compared on the same periods. MAPE requires positive actuals; MAPD
+can accommodate individual zeros if total actual demand is positive. If
+all actuals are zero, MAPD is undefined.
+
+### Example: Accuracy of moving-average forecasts
+
+Use a 2-period SMA for actual demand 100, 120, 110, 130, 140. The
+forecasts for periods 3 through 5 are 110, 115, 120.
+
+```{r}
+actual <- c(100, 120, 110, 130, 140)
+forecast <- c(NA, NA, mean(actual[1:2]),
+              mean(actual[2:3]), mean(actual[3:4]))
+keep <- !is.na(forecast)
+D <- actual[keep]
+F <- forecast[keep]
+error <- D - F
+data.frame(actual = D, forecast = F, error,
+           absolute_error = abs(error), squared_error = error^2)
+```
+
+$$MAPD=\frac{0+15+20}{110+130+140}(100)\approx9.21\%$$
+$$MSE=\frac{0^2+15^2+20^2}{3}\approx208.33$$
+
+```{r}
+MAD <- mean(abs(error))
+MAPE <- mean(abs(error) / D) * 100
+MAPD <- sum(abs(error)) / sum(D) * 100
+MSE <- mean(error^2)
+CE <- sum(error)
+TS <- CE / MAD
+c(MAD = MAD, MAPE = MAPE, MAPD = MAPD, MSE = MSE, CE = CE, TS = TS)
+```
+
+### Accuracy of exponential smoothing
+
+First calculate all forecasts using the procedure in Simple exponential
+smoothing above. Then pair each forecast with its actual observation.
+For the homework convention that initializes the first forecast to the
+first actual, include that period unless instructed otherwise. Exclude
+the future forecast for which no actual is known.
+
+```{r}
+D <- c(100, 120, 110, 130)
+F <- numeric(length(D))
+F[1] <- D[1]
+for (i in 2:length(D)) {
+  F[i] <- .30 * D[i-1] + .70 * F[i-1]
+}
+error <- D - F
+sum(abs(error)) / sum(D) * 100
+mean(error^2)
+```
+
+#### R template: Forecast accuracy from SMA or SES
+
+```{r}
+#| eval: false
+actual <- c(100, 120, 110, 130, 140) # replace
+k <- 2 # replace for SMA
+alpha <- .30 # replace for SES
+method <- "SMA" # change to "SES" if needed
+n <- length(actual)
+F <- rep(NA_real_, n)
+if (method == "SMA") {
+  for (i in seq.int(k+1, n)) F[i] <- mean(actual[(i-k):(i-1)])
+} else {
+  F[1] <- actual[1]
+  for (i in 2:n) F[i] <- alpha*actual[i-1] + (1-alpha)*F[i-1]
+}
+keep <- !is.na(F)
+D <- actual[keep]
+e <- D - F[keep]
+MAD <- mean(abs(e))
+MAPE <- mean(abs(e)/D)*100
+MAPD <- sum(abs(e))/sum(D)*100
+MSE <- mean(e^2)
+CE <- sum(e)
+TS <- CE/MAD
+c(MAD=MAD, MAPE=MAPE, MAPD=MAPD, MSE=MSE, CE=CE, TS=TS)
+```
+
+### Interpreting a tracking signal
+
+A tracking signal outside the reference limits of -4 and +4 flags
+possible bias. Positive values indicate net underforecasting; negative
+values indicate net overforecasting. Accuracy and bias are separate
+characteristics. A forecast can have a low MAPD and still show bias. The
+acceptable MAPD depends on the context or threshold supplied.
+
+```{r}
+running_MAD <- cumsum(abs(error)) / seq_along(error)
+tracking <- cumsum(error) / running_MAD
+plot(seq_along(error), tracking, type = "o", ylim = c(-5, 5),
+     xlab = "Period", ylab = "Tracking signal")
+abline(h = c(-4, 4), lty = 2)
+abline(h = 0)
+```
+
+Tracking signal is undefined when MAD is zero.
+
+## Seasonality
+
+### Additive seasonal model without trend
+
+For quarterly data, use three indicator variables with Quarter 4 as the
+reference.
+
+$$\hat Y=b_0+b_1Q_1+b_2Q_2+b_3Q_3$$
+
+| Quarter |  Q1 |  Q2 |  Q3 |
+|---------|----:|----:|----:|
+| 1       |   1 |   0 |   0 |
+| 2       |   0 |   1 |   0 |
+| 3       |   0 |   0 |   1 |
+| 4       |   0 |   0 |   0 |
+
+**Example:** Fit a seasonal model using the quarterly observations
+below.
+
+```{r}
+dat <- data.frame(
+  quarter = factor(rep(1:4, 3)),
+  sales = c(80, 100, 120, 90, 88, 112, 129, 105,
+            103, 121, 145, 110)
+)
+dat$quarter <- relevel(dat$quarter, ref = "4")
+dat$time <- seq_len(nrow(dat))
+dat
+model <- lm(sales ~ quarter, data = dat)
+coef(model)
+```
+
+Without trend, the intercept is the mean of Quarter 4 (101.667). Each
+seasonal coefficient is the corresponding quarter mean minus the Quarter
+4 mean.
+
+```{r}
+means <- tapply(dat$sales, dat$quarter, mean)
+means
+means[c("1", "2", "3")] - means["4"]
+```
+
+### Additive seasonal model with trend
+
+$$\hat Y=b_0+b_1Q_1+b_2Q_2+b_3Q_3+b_4t$$
+
+The time index $t$ increases continuously, including across years. The
+trend coefficient is the estimated change per period after accounting
+for seasonality.
+
+```{r}
+trend_model <- lm(sales ~ quarter + time, data = dat)
+coef(trend_model)
+summary(trend_model)
+
+# Forecast Quarter 1 of the next year (period 13)
+predict(trend_model, newdata = data.frame(quarter = "1", time = 13))
+```
+
+For $c$ seasons use $c-1$ indicator variables. Monthly seasonality
+requires 11 indicators, or 12 independent variables when including a
+time trend. The intercept is separate.
+
+#### R template: Seasonal regression with or without trend
+
+```{r}
+#| eval: false
+y <- c(80,100,120,90,88,112,129,105,103,121,145,110) # replace
+quarter <- c(1,2,3,4,1,2,3,4,1,2,3,4) # replace
+dat <- data.frame(y, quarter=factor(quarter, levels=c(4,1,2,3)),
+                   time=seq_along(y))
+model <- lm(y ~ quarter, data=dat) # without trend
+coef(model)
+model_trend <- lm(y ~ quarter + time, data=dat) # with trend
+coef(model_trend)
+```
+
+### Seasonal factors
+
+For a complete seasonal cycle without a trend adjustment, a seasonal
+factor can be calculated as the seasonal observation divided by the
+overall average. With multiple comparable cycles, use the seasonal mean
+divided by the overall mean. This simple method assumes a stable
+underlying level.
+
+$$\text{Seasonal factor}=\frac{\text{Seasonal value or mean}}{\text{Overall mean}}$$
+
+**Example:** Four seasonal values are 80, 100, 120, 100. The factor for
+season 3 is $120/100=1.20$.
+
+```{r}
+values <- c(80, 100, 120, 100)
+values[3] / mean(values)
+```
+
+Multiply the normal forecast by the seasonal factor. A factor above 1
+increases the forecast; below 1 decreases it. Additive models use fixed
+adjustments; multiplicative models use proportional adjustments.
+Holt-Winters includes level, trend, and seasonality.
+
+#### R template
+
+```{r}
+#| eval: false
+actual <- c(80, 100, 120, 100) # replace: one complete cycle
+position <- 3 # replace: position of requested season
+actual[position] / mean(actual)
+```
+
+## The Chi-Square Distribution
+
+### Characteristics and critical values
+
+The chi-square distribution has nonnegative values, is right-skewed, and
+becomes more symmetric as degrees of freedom increase.
+
+The notation $\chi^2_{\alpha}$ in this course refers to a critical value
+with area $\alpha$ to its right.
+
+```{r}
+alpha <- .05
+df <- 5
+qchisq(1-alpha, df)
+qchisq(alpha, df, lower.tail = FALSE)
+```
+
+Both commands give approximately 11.070. For a left-tail area of .05,
+use `qchisq(.05, df)`. Use `pchisq()` to find an area when the statistic
+is already known.
+
+#### R template: Chi-square critical value
+
+```{r}
+#| eval: false
+alpha <- .05 # replace: right-tail area
+df <- 5 # replace: degrees of freedom
+qchisq(1-alpha, df)
+```
+
+### Sample variance, standard deviation, and statistic
+
+For a sample of size $n$:
+
+$$\bar x=\frac{\sum x_i}{n},\qquad
+s^2=\frac{\sum(x_i-\bar x)^2}{n-1},\qquad s=\sqrt{s^2}$$
+
+When comparing sample variability to a specified population variance
+$\sigma^2$, use:
+
+$$\chi^2=\frac{(n-1)s^2}{\sigma^2},\qquad df=n-1$$
+
+This statistic follows a chi-square distribution under the specified
+population variance when observations are independent and drawn from a
+normal population.
+
+**Example:** A sample of five delivery times is 8, 10, 12, 14, 16
+minutes. Assume a population standard deviation of 4 minutes.
+
+$$\bar x=12,\quad s^2=\frac{16+4+0+4+16}{4}=10$$
+$$s=\sqrt{10}\approx3.1623,\qquad \chi^2=\frac{4(10)}{4^2}=2.500$$
+
+```{r}
+x <- c(8, 10, 12, 14, 16)
+n <- length(x)
+xbar <- mean(x)
+s2 <- sum((x - xbar)^2) / (n-1)
+s <- sqrt(s2)
+c(variance = s2, SD = s)
+var(x)
+sd(x)
+
+sigma <- 4
+df <- n-1
+stat <- df * s2 / sigma^2
+stat
+
+# Right-tail critical value for alpha = .025
+qchisq(1-.025, df)
+```
+
+If the question supplies population variance directly, use that value
+without squaring it again. If it asks for $\chi^2_\alpha$, calculate a
+critical value using `qchisq()`. If it asks for the statistic from
+sample data and population variability, use the statistic formula.
+
+#### R template: Sample variability and chi-square statistic
+
+```{r}
+#| eval: false
+x <- c(8, 10, 12, 14, 16) # replace: raw sample values
+n <- length(x)
+s2 <- var(x)
+s <- sd(x)
+df <- n-1
+c(variance=s2, SD=s, df=df)
+alpha <- .025 # replace: right-tail area if asked for critical value
+qchisq(1-alpha, df)
+sigma <- 4 # replace: population SD if given for statistic
+df*s2/sigma^2
+```
+
+## Chi-Square Test for Goodness of Fit
+
+### When to use the test
+
+Use one categorical variable to compare observed category counts with a
+specified distribution. A multinomial experiment has a fixed number of
+independent observations, mutually exclusive categories, and fixed
+category probabilities.
+
+$$H_0:p_1=p_{10},\ldots,p_k=p_{k0}$$
+$$H_a:\text{At least one population proportion differs from its specified value.}$$
+
+If all $k$ categories are equally likely, each hypothesized proportion
+is $1/k$.
+
+### Formulas
+
+$$E_i=np_i,\qquad \chi^2=\sum_{i=1}^{k}\frac{(O_i-E_i)^2}{E_i},\qquad df=k-1$$
+
+$O_i$ is the observed count, $E_i$ the expected count, and $n$ the total
+count. Use the course condition that all expected counts must be at
+least 5. Observations should be independent and the sampling design
+appropriate.
+
+### Example: Equal expected proportions
+
+A store records preferred payment methods among 120 independently
+sampled customers. At $\alpha=.05$, test whether all three methods are
+equally preferred.
+
+| Method   | Cash | Card | Mobile |
+|----------|-----:|-----:|-------:|
+| Observed |   30 |   50 |     40 |
+
+$H_0:p_1=p_2=p_3=1/3$. $H_a$: At least one proportion differs from
+$1/3$.
+
+Expected count for each method: $120/3=40$.
+
+$$\chi^2=\frac{(30-40)^2}{40}+\frac{(50-40)^2}{40}+\frac{(40-40)^2}{40}=5$$
+
+```{r}
+observed <- c(Cash = 30, Card = 50, Mobile = 40)
+k <- length(observed)
+n <- sum(observed)
+probabilities <- rep(1/k, k)
+expected <- n * probabilities
+expected
+all(expected >= 5)
+contribution <- (observed - expected)^2 / expected
+contribution
+stat <- sum(contribution)
+df <- k-1
+alpha <- .05
+critical <- qchisq(1-alpha, df)
+p_value <- pchisq(stat, df, lower.tail = FALSE)
+c(statistic = stat, df = df, critical = critical, p_value = p_value)
+```
+
+The statistic is 5, critical value is 5.991, and p-value is
+approximately .0821. Fail to reject $H_0$. There is insufficient
+evidence at the .05 significance level that payment preferences differ
+from equal proportions.
+
+### Example: Specified unequal proportions
+
+Suppose the historical proportions for the same payment methods are .50,
+.30, .20. Use the same observed counts to test whether the proportions
+differ from these historical values.
+
+$H_0:p_1=.50,\ p_2=.30,\ p_3=.20$. $H_a$: At least one differs.
+
+```{r}
+observed <- c(30, 50, 40)
+probabilities <- c(.50, .30, .20)
+expected <- sum(observed) * probabilities
+expected
+all(expected >= 5)
+stat <- sum((observed - expected)^2 / expected)
+df <- length(observed)-1
+stat
+pchisq(stat, df, lower.tail = FALSE)
+
+# Built-in test (also works for equal proportions)
+result <- chisq.test(observed, p = probabilities)
+result
+result$expected
+```
+
+The expected counts are 60, 36, 24. The statistic is approximately
+31.111. Reject $H_0$ at .05; there is sufficient evidence that the
+distribution differs from the historical proportions.
+
+#### R template: Goodness of fit
+
+```{r}
+#| eval: false
+observed <- c(30, 50, 40) # replace: observed counts
+alpha <- .05 # replace
+k <- length(observed)
+probabilities <- rep(1/k, k) # equal proportions
+# For unequal proportions, replace previous line with:
+# probabilities <- c(.50, .30, .20)
+expected <- sum(observed)*probabilities
+expected # each expected count
+all(expected >= 5)
+stat <- sum((observed-expected)^2/expected)
+df <- k-1
+critical <- qchisq(1-alpha, df)
+p_value <- pchisq(stat, df, lower.tail=FALSE)
+c(statistic=stat, df=df, critical=critical, p_value=p_value)
+chisq.test(observed, p=probabilities)
+```
+
+## Chi-Square Test for Association
+
+### When to use the test
+
+Use a contingency table to examine whether two categorical variables are
+related.
+
+-   $H_0$: The variables are independent.
+-   $H_a$: The variables are dependent (associated).
+
+### Formulas
+
+$$E_{ij}=\frac{(\text{row total})(\text{column total})}{\text{grand total}}$$
+$$\chi^2=\sum_{i=1}^{r}\sum_{j=1}^{c}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}$$
+$$df=(r-1)(c-1)$$
+
+Use counts of independent observations, each classified into one cell,
+and an appropriate sampling design. Every expected count should be at
+least 5 for the course procedure.
+
+### Example: Testing association
+
+A survey examines whether shipping preference is associated with
+customer type. Use $\alpha=.05$.
+
+| Customer type | Standard | Express | Pickup | Total |
+|---------------|---------:|--------:|-------:|------:|
+| Individual    |       45 |      35 |     20 |   100 |
+| Business      |       25 |      55 |     20 |   100 |
+| Total         |       70 |      90 |     40 |   200 |
+
+$H_0$: Customer type and shipping preference are independent.
+
+$H_a$: Customer type and shipping preference are associated.
+
+Expected individual-standard count: $100(70)/200=35$.
+
+Expected business-express count: $100(90)/200=45$.
+
+```{r}
+observed <- matrix(c(45, 35, 20,
+                     25, 55, 20),
+                   nrow = 2, byrow = TRUE,
+                   dimnames = list(c("Individual", "Business"),
+                                   c("Standard", "Express", "Pickup")))
+observed
+row_totals <- rowSums(observed)
+column_totals <- colSums(observed)
+n <- sum(observed)
+expected <- outer(row_totals, column_totals) / n
+expected
+all(expected >= 5)
+```
+
+Use `expected[1, 1]` for the first row and first column;
+`expected[2, 2]` for the second row and second column. Do not enter the
+totals as observed cells.
+
+$$\chi^2=\frac{(45-35)^2}{35}+\frac{(35-45)^2}{45}
++\frac{(20-20)^2}{20}+\frac{(25-35)^2}{35}
++\frac{(55-45)^2}{45}+\frac{(20-20)^2}{20}$$
+
+```{r}
+contribution <- (observed - expected)^2 / expected
+contribution
+stat <- sum(contribution)
+df <- (nrow(observed)-1) * (ncol(observed)-1)
+alpha <- .05
+critical <- qchisq(1-alpha, df)
+p_value <- pchisq(stat, df, lower.tail = FALSE)
+c(statistic = stat, df = df, critical = critical, p_value = p_value)
+```
+
+The statistic is approximately 10.159, critical value is 5.991, and
+p-value is approximately .0062. Reject $H_0$. There is sufficient
+evidence at the .05 significance level of an association between
+customer type and shipping preference.
+
+### Using the built-in R test
+
+```{r}
+result <- chisq.test(observed, correct = FALSE)
+result
+result$expected
+prop.table(observed, margin = 1) * 100
+```
+
+`correct = FALSE` uses the uncorrected Pearson statistic, including for
+2 by 2 tables. Row percentages help describe the association; column
+percentages use `margin = 2`. Association alone does not establish
+causation.
+
+#### R template: Association
+
+```{r}
+#| eval: false
+# Replace counts row by row; do not include totals.
+observed <- matrix(c(45,35,20,
+                     25,55,20), nrow=2, byrow=TRUE) # change nrow too
+alpha <- .05 # replace
+expected <- outer(rowSums(observed), colSums(observed))/sum(observed)
+expected
+expected[1,2] # change row and column to requested cell
+all(expected >= 5)
+stat <- sum((observed-expected)^2/expected)
+df <- (nrow(observed)-1)*(ncol(observed)-1)
+critical <- qchisq(1-alpha, df)
+p_value <- pchisq(stat, df, lower.tail=FALSE)
+c(statistic=stat, df=df, critical=critical, p_value=p_value)
+result <- chisq.test(observed, correct=FALSE)
+result
+result$expected
+```
+
+## Quick reference: Chi-square decisions
+
+| Problem | Degrees of freedom | Key calculation |
+|------------------------|------------------------|------------------------|
+| Sample variance statistic | $n-1$ | $(n-1)s^2/\sigma^2$ |
+| Goodness of fit | $k-1$ | Expected counts = $np_i$ |
+| Association | $(r-1)(c-1)$ | Expected counts = row total times column total divided by grand total |
+
+Goodness-of-fit and association tests are always right-tailed because
+large discrepancies between observed and expected counts provide
+evidence against the null hypothesis.
+
+-   Reject $H_0$ if $p\le\alpha$ or $\chi^2\ge\chi^2_\alpha$.
+-   Fail to reject $H_0$ if $p>\alpha$ or $\chi^2<\chi^2_\alpha$.
+
+| Decision | Conclusion wording |
+|------------------------------------|------------------------------------|
+| Reject | There is sufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
+| Fail to reject | There is insufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
+
+Failure to reject does not establish that the null hypothesis is true.
+Use the significance level from the question, retain unrounded
+intermediate values, and round only the requested final result.

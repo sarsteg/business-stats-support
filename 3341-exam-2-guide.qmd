@@ -16,7 +16,7 @@ execute:
 ### Common R Functions and Critical Values
 
 | Need | R function or example |
-|------------------------------|------------------------------------------|
+|----|----|
 | Mean, sample standard deviation, sample variance | `mean(x)`, `sd(x)`, `var(x)` |
 | Sample size and square root | `length(x)`, `sqrt(x)` |
 | Normal critical value | `qnorm(0.975)` |
@@ -28,7 +28,7 @@ execute:
 The statistical procedure determines which distribution to use. Use the **same distribution and degrees of freedom** when finding a critical value or a p-value for that test.
 
 | Statistical procedure | Distribution | Critical value function | P-value function |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | Two-proportion test; two independent means with **known** population standard deviations | Standard normal ($z$) | `qnorm()` | `pnorm()` |
 | Paired differences; two independent means with **unknown** population standard deviations; Fisher's LSD | $t$ | `qt()` | `pt()` |
 | Comparing two population variances; one-way or two-way ANOVA | $F$ | `qf()` | `pf()` |
@@ -41,7 +41,7 @@ The statistical procedure determines which distribution to use. Use the **same d
 The alternative hypothesis determines the tail. Interpret the sign relative to how you defined Population 1, Population 2, or the paired difference.
 
 | Wording of the alternative hypothesis | Test direction | Area for a p-value | Rejection region |
-|------------------|------------------|------------------|------------------|
+|----|----|----|----|
 | Less than ($<$) | Left-tailed | Left of the observed statistic | Statistic below the lower critical value |
 | Greater than ($>$) | Right-tailed | Right of the observed statistic | Statistic above the upper critical value |
 | Different ($\ne$) | Two-tailed | Both tails | Statistic beyond either critical value |
@@ -62,7 +62,7 @@ Use the significance level `alpha` and the relevant degrees of freedom. For a **
 For $F$ procedures, use the numerator and denominator degrees of freedom **in the same order as the F statistic**:
 
 | $F$ procedure | Critical value calculation |
-|------------------------------------|------------------------------------|
+|----|----|
 | Compare variances: left-tailed | `qf(alpha, df1, df2)` |
 | Compare variances: right-tailed | `qf(1-alpha, df1, df2)` |
 | Compare variances: two-tailed **lower** cutoff | `qf(alpha/2, df1, df2)` |
@@ -78,13 +78,13 @@ For **Tukey HSD**, use `qtukey(1-alpha, nmeans=k, df=df_error)` to find the stud
 After calculating your test statistic, choose the same distribution and tail as the hypothesis test.
 
 | Test direction | Normal ($z$) | $t$ |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Left-tailed | `pnorm(z_stat)` | `pt(t_stat, df)` |
 | Right-tailed | `pnorm(z_stat, lower.tail=FALSE)` | `pt(t_stat, df, lower.tail=FALSE)` |
 | Two-tailed | `2*pnorm(-abs(z_stat))` | `2*pt(-abs(t_stat), df)` |
 
 | $F$ procedure and direction | P-value calculation |
-|------------------------------------|------------------------------------|
+|----|----|
 | Compare variances: left-tailed | `pf(F_stat, df1, df2)` |
 | Compare variances: right-tailed | `pf(F_stat, df1, df2, lower.tail=FALSE)` |
 | Compare variances: two-tailed | `min(1, 2*min(pf(F_stat,df1,df2), pf(F_stat,df1,df2,lower.tail=FALSE)))` |
@@ -95,7 +95,7 @@ The two-tailed variance-test calculation doubles the *smaller* tail probability.
 ### Step 5. Make the Decision
 
 | Comparison | Decision |
-|------------------------------------|------------------------------------|
+|----|----|
 | `p_value <= alpha` | Reject $H_0$; sufficient evidence for the alternative hypothesis |
 | `p_value > alpha` | Fail to reject $H_0$; insufficient evidence for the alternative hypothesis |
 
@@ -120,7 +120,7 @@ $$\text{Confidence interval: }\bar d\pm t_{1-\alpha/2,\,n-1}\,SE$$
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|-----------------------|-------------------------|-------------------------|
+|----|----|----|
 | Is this a paired difference design? | Determine whether each observation has a corresponding observation in the other condition. | No calculation needed |
 | What are the paired differences? | Subtract the two measurements within each pair, keeping the order consistent. | `d <- x1 - x2` |
 | What is the mean difference? | Find the average of the differences. | `mean(d)` |
@@ -188,7 +188,7 @@ When population standard deviations are **known**, use a two-sample $z$ procedur
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|-----------------------|-------------------------|-------------------------|
+|----|----|----|
 | Are the samples independent? | Determine whether the observations come from two separate, unrelated groups. | No calculation needed |
 | What is the difference between sample means? | Subtract Population 2's mean from Population 1's mean. | `xbar1 - xbar2` |
 | Which procedure should be used? | Check whether population standard deviations are known and whether equal variances are assumed. | See lecture formulas |
@@ -246,7 +246,7 @@ $$ (\hat p_1-\hat p_2)\pm z_{1-\alpha/2}\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|----------------------|-------------------------|-------------------------|
+|----|----|----|
 | What are the sample proportions? | Divide the number of successes by the sample size for each group. | `p1 <- x1/n1` and `p2 <- x2/n2` |
 | What is the difference between proportions? | Subtract Population 2 from Population 1. | `p1 - p2` |
 | What is the pooled proportion? | Combine the successes and sample sizes from both groups. | `(x1 + x2)/(n1 + n2)` |
@@ -306,7 +306,7 @@ $$\left(\frac{R}{F_{1-\alpha/2;df_1,df_2}},\;\frac{R}{F_{\alpha/2;df_1,df_2}}\ri
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | What is the variance ratio? | Divide the variance of Population 1 by the variance of Population 2. | `F_stat <- var1/var2` |
 | What are the numerator degrees of freedom? | Subtract 1 from the sample size of Population 1. | `df1 <- n1 - 1` |
 | What are the denominator degrees of freedom? | Subtract 1 from the sample size of Population 2. | `df2 <- n2 - 1` |
@@ -319,7 +319,7 @@ $$\left(\frac{R}{F_{1-\alpha/2;df_1,df_2}},\;\frac{R}{F_{\alpha/2;df_1,df_2}}\ri
 ### Selecting the Correct Tail
 
 | Alternative hypothesis | Test direction | R code |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | $H_a:\sigma_1^2<\sigma_2^2$ | Left-tailed | `pf(F_stat, df1, df2)` |
 | $H_a:\sigma_1^2>\sigma_2^2$ | Right-tailed | `pf(F_stat, df1, df2, lower.tail=FALSE)` |
 | $H_a:\sigma_1^2\ne\sigma_2^2$ | Two-tailed | `2*min(pf(F_stat, df1, df2), pf(F_stat, df1, df2, lower.tail=FALSE))` |
@@ -371,7 +371,7 @@ $$MST=\frac{SST}{k-1},\quad MSE=\frac{SSE}{N-k},\quad F=\frac{MST}{MSE}$$
 Here, $k$ is the number of groups and $N$ is the total number of observations. This course uses $SST$ for **treatment sum of squares** and $TSS$ for **total sum of squares**.
 
 | Source of variation | SS | df | MS | F | p-value |
-|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+|:---|:---|:---|:---|:---|:---|
 | Between groups (treatments) | $SST$ | $k-1$ | $MST=\dfrac{SST}{k-1}$ | $\dfrac{MST}{MSE}$ | `pf(F, k-1, N-k, lower.tail=FALSE)` |
 | Within groups (error) | $SSE$ | $N-k$ | $MSE=\dfrac{SSE}{N-k}$ |  |  |
 | Total | $TSS=SST+SSE$ | $N-1$ |  |  |  |
@@ -381,7 +381,7 @@ Use $F_{\mathrm{critical}}=\texttt{qf(1-alpha, k-1, N-k)}$ if the problem asks f
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | What is the grand mean? | Calculate the average of all observations. | `mean(values)` |
 | What is the treatment sum of squares (SST)? | Calculate the variation among group means. | Use the SST formula |
 | What is the error sum of squares (SSE)? | Calculate the variation within groups. | Use the SSE formula |
@@ -478,7 +478,7 @@ For unequal group sizes, the Tukey-Kramer pairwise margin is $q_{1-\alpha;k,df_E
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|-----------------------|-------------------------|-------------------------|
+|----|----|----|
 | Should pairwise comparisons be conducted? | Check whether the overall ANOVA is significant at the stated alpha. | Compare `p_value <= alpha` |
 | How many pairwise comparisons are possible? | Use the number of treatment groups. | `choose(k, 2)` |
 | What is the critical t value for Fisher LSD? | Use the error degrees of freedom from ANOVA. | `qt(1-alpha/2, df_error)` |
@@ -527,7 +527,7 @@ $$F_{\mathrm{treat}}=\frac{MS_{\mathrm{treat}}}{MSE},\qquad F_{\mathrm{block}}=\
 Here, $k$ is the number of treatments, $b$ is the number of blocks, and $N=kb$. Each F test compares its mean square with the same error mean square. The table uses $SS_{\mathrm{treat}}$, $SS_{\mathrm{block}}$, and $SSE$ for the three sources of variation.
 
 | Source of variation | SS | df | MS | F | p-value |
-|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+|:---|:---|:---|:---|:---|:---|
 | Treatments | $SS_{\mathrm{treat}}$ | $k-1$ | $MS_{\mathrm{treat}}=\dfrac{SS_{\mathrm{treat}}}{k-1}$ | $\dfrac{MS_{\mathrm{treat}}}{MSE}$ | `pf(F_treat, k-1, (k-1)*(b-1), lower.tail=FALSE)` |
 | Blocks | $SS_{\mathrm{block}}$ | $b-1$ | $MS_{\mathrm{block}}=\dfrac{SS_{\mathrm{block}}}{b-1}$ | $\dfrac{MS_{\mathrm{block}}}{MSE}$ | `pf(F_block, b-1, (k-1)*(b-1), lower.tail=FALSE)` |
 | Error | $SSE$ | $(k-1)(b-1)$ | $MSE=\dfrac{SSE}{(k-1)(b-1)}$ |  |  |
@@ -538,7 +538,7 @@ The **treatment** row answers whether treatment means differ. The **block** row 
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|-----------------------|-------------------------|-------------------------|
+|----|----|----|
 | What is the treatment factor? | Identify the conditions being compared. | No calculation needed |
 | What is the blocking factor? | Identify the variable used to group similar experimental units. | No calculation needed |
 | What is the treatment mean square? | Divide treatment SS by treatment df. | `SS_treatment/df_treatment` |
@@ -552,7 +552,7 @@ The **treatment** row answers whether treatment means differ. The **block** row 
 ### Which ANOVA Row Should You Use?
 
 | Question | Use this row |
-|----------------------------------|-------------------------------------|
+|----|----|
 | Do average product ratings differ among prototypes? | Treatment (Prototypes) |
 | Did individual reviewers account for significant variation? | Blocks (Reviewers) |
 | Do average yields differ among fertilizers? | Treatment (Fertilizers) |
@@ -624,7 +624,7 @@ $$F_A=\frac{MS_A}{MSE},\quad F_B=\frac{MS_B}{MSE},\quad F_{A\times B}=\frac{MS_{
 Let $a$ and $b$ represent the numbers of levels of Factors A and B; let $r$ be the number of observations in each cell. Then $N=abr$. Each source uses **its own numerator df** and the same error df.
 
 | Source of variation | SS | df | MS | F | p-value |
-|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+|:---|:---|:---|:---|:---|:---|
 | Factor A | $SS_A$ | $a-1$ | $MS_A=\dfrac{SS_A}{a-1}$ | $\dfrac{MS_A}{MSE}$ | `pf(F_A, a-1, ab*(r-1), lower.tail=FALSE)` |
 | Factor B | $SS_B$ | $b-1$ | $MS_B=\dfrac{SS_B}{b-1}$ | $\dfrac{MS_B}{MSE}$ | `pf(F_B, b-1, ab*(r-1), lower.tail=FALSE)` |
 | A × B (interaction) | $SS_{AB}$ | $(a-1)(b-1)$ | $MS_{AB}=\dfrac{SS_{AB}}{(a-1)(b-1)}$ | $\dfrac{MS_{AB}}{MSE}$ | `pf(F_AB, (a-1)*(b-1), ab*(r-1), lower.tail=FALSE)` |
@@ -640,7 +640,7 @@ Let $a$ and $b$ represent the numbers of levels of Factors A and B; let $r$ be t
 ### Common Questions and How to Approach Them
 
 | If the problem asks... | What to do | R code |
-|----------------------|-------------------------|-------------------------|
+|----|----|----|
 | What are the factors? | Identify the two categorical explanatory variables. | No calculation needed |
 | What is an interaction? | Determine whether the effect of one factor depends on the level of the other factor. | No calculation needed |
 | What is the interaction sum of squares? | Subtract the other sources of variation from total SS. | `SS_total-SS_A-SS_B-SS_error` |
@@ -654,7 +654,7 @@ Let $a$ and $b$ represent the numbers of levels of Factors A and B; let $r$ be t
 ### Choosing the Correct ANOVA Row
 
 | Question | Source of Variation |
-|---------------------------------|---------------------------------------|
+|----|----|
 | Do average test scores differ by teaching method? | Teaching method |
 | Do average test scores differ by study schedule? | Study schedule |
 | Does the effect of teaching method depend on study schedule? | Interaction |
