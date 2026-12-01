@@ -14,9 +14,56 @@ execute:
   message: false
 ---
 
-# Exam 4
+Use this guide to identify the appropriate method, enter the information from a problem, and perform the calculations in R. Replace `___` with the values from your own problem. Set the confidence level as a decimal. Round final answers as requested. The code is provided as a reference and is not executed automatically.
 
-## 1. Mean (σ Known)
+## 1. Point Estimates and Choosing a Method
+
+A point estimate is a single sample statistic used to estimate a population parameter. A confidence interval gives a range of plausible values for that parameter.
+
+| Population parameter | Point estimate |
+|----------------------------|------------------------------------|
+| Mean ($\mu$) | Sample mean ($\bar{x}$) |
+| Proportion ($p$) | Sample proportion ($\hat{p}=x/n$) |
+| Variance ($\sigma^2$) | Sample variance ($s^2$) |
+| Standard deviation ($\sigma$) | Sample standard deviation ($s$), commonly used |
+
+| What is being requested? | Method |
+|--------------------------------|------------------------------------|
+| A single estimate | Point estimate |
+| An interval for a mean, population SD known | z-confidence interval |
+| An interval for a mean, population SD unknown | t-confidence interval |
+| An interval for a proportion | z-confidence interval for a proportion |
+| An interval for variance or standard deviation | Chi-square confidence interval |
+| Number of observations needed | Required sample size |
+| Control limits for sample means | X-bar chart |
+| Control limits for sample ranges | R chart |
+| Control limits for proportions defective | p-chart |
+
+## 2. Finding Critical Values
+
+The total area under a probability distribution is 1. By default, `qnorm()` and `qt()` take the cumulative area to the **left** of the requested value. For a right-tail area, subtract that area from 1. A small right-tail area corresponds to a positive z- or t-value, and a small left-tail area corresponds to a negative value.
+
+| Given information | z-value | t-value |
+|---------------------|------------------------|------------------------|
+| Left-tail area | `qnorm(area)` | `qt(area, df)` |
+| Right-tail area | `qnorm(1 - area)` | `qt(1 - area, df)` |
+| Central confidence level | `qnorm((1 + conf_level)/2)` | `qt((1 + conf_level)/2, df)` |
+| Total area in both tails | `qnorm(1 - area/2)` | `qt(1 - area/2, df)` |
+
+The last two rows return the positive critical value. The negative critical value is its opposite. For a t-value, use the degrees of freedom provided, or calculate `n - 1` when constructing a one-sample mean interval. In a t-table, match the degrees of freedom row with the appropriate one-tail or two-tail probability column.
+
+### Confidence Interval Components
+
+-   Confidence level: the central area, expressed as a decimal.
+-   Alpha ($\alpha$): total area outside the interval, calculated as `1 - conf_level`.
+-   Critical value: the cutoff with area $\alpha/2$ to its right.
+-   Standard error (SE): estimated or known variability of the sampling distribution.
+-   Margin of error ($E$): critical value multiplied by the standard error.
+-   Endpoints: point estimate minus and plus the margin of error.
+
+## 3. Mean (σ Known)
+
+Use this method when estimating a population mean and the population standard deviation is provided. Identify the sample mean (`xbar`), population standard deviation (`sigma`), sample size (`n`), and confidence level. Observations should be random and independent, with an approximately normal population or a sufficiently large sample.
 
 ### Formula
 
@@ -50,7 +97,9 @@ upper
 -   σ is given → use z
 -   Problem says "mean"
 
-## 2. Mean (σ Unknown)
+## 4. Mean (σ Unknown)
+
+Use this method when estimating a population mean and the sample standard deviation is provided instead of the population standard deviation. Use `s` for the sample standard deviation and `df <- n - 1`. Observations should be random and independent. For small samples, the population should be approximately normal; larger samples are generally more robust to nonnormality.
 
 ### Formula
 
@@ -85,7 +134,45 @@ upper
 -   σ not given
 -   s is given → use t
 
-## 3. Population Proportion
+## 5. Required Sample Size for a Mean
+
+Look for phrases such as "how many observations," "within," "accuracy," or "error of at most." The requested accuracy is the maximum margin of error $E$, in the same units as the mean. Use the known or planning population standard deviation and the desired confidence level.
+
+$$
+n = \left(\frac{z_{\alpha/2}\sigma}{E}\right)^2
+$$
+
+``` r
+sigma <- ___
+E <- ___
+conf_level <- ___
+
+alpha <- 1 - conf_level
+z <- qnorm(1 - alpha/2)
+
+n <- (z * sigma / E)^2
+n
+ceiling(n)
+```
+
+Always round the calculated sample size upward to meet the requested precision. `ceiling()` returns the smallest integer greater than or equal to the calculated value.
+
+## 6. Population Proportion
+
+Use this method when estimating a fraction, percentage, or proportion. A success is the outcome of interest, even if it is undesirable. If the count of successes is provided, use it directly. If the count of failures is given, subtract it from the total sample size.
+
+$$
+\hat{p}=\frac{x}{n}, \qquad x=n-\text{number of failures}\quad\text{(if failures are given)}
+$$
+
+``` r
+# If the count of failures is given:
+n <- ___
+failures <- ___
+x <- n - failures
+```
+
+For this course review, round the point estimate to three decimal places before calculating the interval when the question requests a three-decimal point estimate first. This matches the course answer-key convention. Ordinarily, retaining full precision until the final result is preferred. Use actual success and failure counts for the condition check.
 
 ### Formula
 
@@ -100,7 +187,10 @@ x          <- ___   # number of successes
 n          <- ___
 conf_level <- 0.95
 
-phat <- round(x / n, 3)
+phat <- x / n
+# If the question requires the three-decimal point estimate first:
+phat <- round_half_up(phat, 3)
+phat
 
 alpha <- 1 - conf_level
 z     <- qnorm(1 - alpha/2)
@@ -118,17 +208,42 @@ upper
 ### Condition Check
 
 ``` r
-n * phat
-n * (1 - phat)
+x
+n - x
 ```
 
-Both should be ≥ 10
+Both should be ≥ 10. Observations should also be random and independent.
 
 ### What to Look For
 
 -   Words like: proportion, percent, defective, success/failure
 
-## 4. Variance / Standard Deviation
+## 7. Required Sample Size for a Proportion
+
+Use this method when the question asks how many observations are needed to estimate a proportion or percentage with a specified accuracy. Convert percentages to decimals before calculating. If a prior estimate is available, use it as the planning value `p`. If no prior estimate is available, use 0.50, which produces the largest required sample size.
+
+$$
+n=\frac{z_{\alpha/2}^2p(1-p)}{E^2}
+$$
+
+``` r
+p <- ___          # prior estimate, or 0.50 if unavailable
+E <- ___          # maximum margin of error as a decimal
+conf_level <- ___
+
+alpha <- 1 - conf_level
+z <- qnorm(1 - alpha/2)
+
+n <- z^2 * p * (1 - p) / E^2
+n
+ceiling(n)
+```
+
+Round upward to the next whole number if the calculated sample size is not already an integer.
+
+## 8. Variance / Standard Deviation
+
+Use this method for random, independent observations from a normally distributed population. The chi-square subscripts in the formula denote right-tail areas; `qchisq()` uses left-tail probabilities by default. To obtain a standard deviation interval, take the square root of each variance endpoint.
 
 ### Formula
 
@@ -168,7 +283,15 @@ upper_sd
 -   Mentions variance or standard deviation
 -   Uses chi-square
 
-## 5. X-bar Chart (μ and σ Known)
+## 9. Introduction to Control Charts
+
+Control charts monitor process statistics across successive samples. The centerline represents the process target or estimated process average. The upper and lower control limits identify unusually large or small sample statistics. A point outside either limit signals a possible out-of-control process. These limits describe process monitoring, whereas confidence intervals estimate unknown parameters.
+
+Choose the chart based on the statistic being monitored: sample mean (X-bar), sample range (R), or proportion defective (p). The sample size `n` is the number of observations in each sample, not the number of samples collected.
+
+## 10. X-bar Chart (μ and σ Known)
+
+Use the historical process mean and population standard deviation when both are given. The three-sigma limits are three standard errors above and below the process mean.
 
 ### Formulas
 
@@ -191,9 +314,10 @@ mu    <- ___
 sigma <- ___
 n     <- ___
 
-UCL <- mu + 3 * sigma / sqrt(n)
+SE <- sigma / sqrt(n)
+UCL <- mu + 3 * SE
 CL  <- mu
-LCL <- mu - 3 * sigma / sqrt(n)
+LCL <- mu - 3 * SE
 
 UCL
 CL
@@ -207,9 +331,20 @@ xbar <- c(___, ___, ___)
 
 xbar > UCL
 xbar < LCL
+which(xbar > UCL | xbar < LCL)
 ```
 
-## 6. X-bar and R Charts (σ Unknown)
+## 11. X-bar and R Charts (σ [Un]{.underline}known)
+
+When the historical standard deviation is unknown, use the average sample range and the appropriate control-chart constants. The X-bar chart monitors sample means; the R chart monitors within-sample ranges.
+
+$$
+UCL_{\bar{x}}=\bar{\bar{x}}+A_2\bar{R},\quad CL_{\bar{x}}=\bar{\bar{x}},\quad LCL_{\bar{x}}=\bar{\bar{x}}-A_2\bar{R}
+$$
+
+$$
+UCL_R=D_4\bar{R},\quad CL_R=\bar{R},\quad LCL_R=D_3\bar{R}
+$$
 
 ### R Workflow
 
@@ -241,18 +376,28 @@ D3 <- ___
 D4 <- ___
 ```
 
-```{r}
-spc_factors <- data.frame(
-  n  = 2:10,
-  A2 = c(1.880, 1.023, 0.729, 0.577, 0.483, 0.419, 0.373, 0.337, 0.308),
-  D3 = c(0.000, 0.000, 0.000, 0.000, 0.000, 0.076, 0.136, 0.184, 0.223),
-  D4 = c(3.267, 2.574, 2.282, 2.114, 2.004, 1.924, 1.864, 1.816, 1.777)
-)
+Select constants using the number of observations **within each sample**. If the sample size is absent from this table, consult the full control-chart table in your course notes. Do not approximate the constants.
 
-spc_factors
-```
+|   n |    A2 |    D3 |    D4 |
+|----:|------:|------:|------:|
+|   2 | 1.880 | 0.000 | 3.267 |
+|   3 | 1.023 | 0.000 | 2.574 |
+|   4 | 0.729 | 0.000 | 2.282 |
+|   5 | 0.577 | 0.000 | 2.114 |
+|   6 | 0.483 | 0.000 | 2.004 |
+|   7 | 0.419 | 0.076 | 1.924 |
+|   8 | 0.373 | 0.136 | 1.864 |
+|   9 | 0.337 | 0.184 | 1.816 |
+|  10 | 0.308 | 0.223 | 1.777 |
+|  15 | 0.223 | 0.348 | 1.652 |
+|  20 | 0.180 | 0.414 | 1.586 |
+|  25 | 0.153 | 0.459 | 1.541 |
+
+Or, use the function below:
 
 ```{r}
+# copy and paste
+# be sure to RUN the code before trying to use the function
 get_constants <-function(n) {
   table_values <- data.frame(
     n  = c(2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25),
@@ -274,6 +419,7 @@ get_constants <-function(n) {
   
   result
 }
+print("get_constants function ready to use!")
 ```
 
 #### Step 4: Compute Limits
@@ -286,6 +432,13 @@ LCL_xbar <- xbarbar - A2 * Rbar
 UCL_R <- D4 * Rbar
 CL_R  <- Rbar
 LCL_R <- D3 * Rbar
+
+UCL_xbar
+CL_xbar
+LCL_xbar
+UCL_R
+CL_R
+LCL_R
 ```
 
 #### Step 5: Check Control
@@ -293,44 +446,109 @@ LCL_R <- D3 * Rbar
 ``` r
 xbar > UCL_xbar | xbar < LCL_xbar
 R > UCL_R | R < LCL_R
+which(xbar > UCL_xbar | xbar < LCL_xbar)
+which(R > UCL_R | R < LCL_R)
 ```
 
-## 7. p-Chart
+### When Summary Statistics Are Provided
+
+If the average sample range is already given, enter it directly. For an R chart, the process mean and the constant `A2` are unnecessary. Select `D3` and `D4` from the table using the sample size.
+
+``` r
+Rbar <- ___
+D3 <- ___
+D4 <- ___
+
+CL_R <- Rbar
+UCL_R <- D4 * Rbar
+LCL_R <- D3 * Rbar
+
+CL_R
+UCL_R
+LCL_R
+```
+
+If both the grand mean and average range are provided and an X-bar chart is requested, enter `xbarbar` and `Rbar` directly and use the X-bar formulas above with `A2`.
+
+## 12. p-Chart
+
+Use a p-chart for a process with items classified into two categories, such as defective and nondefective. Use the historical proportion if given; otherwise estimate the overall proportion from all samples. The workflows below assume equal sample sizes. Convert percentages to decimals before calculating. Control limits must lie between 0 and 1: `max(0, ...)` prevents a negative lower limit and `min(1, ...)` prevents an upper limit greater than 1.
 
 ### Case 1: p Known
+
+Use the historical population proportion as the centerline. Individual sample counts are not needed if the question only asks for control limits.
+
+$$
+CL=p,\qquad UCL=\min\left(1,p+3\sqrt{\frac{p(1-p)}{n}}\right)
+$$ $$
+LCL=\max\left(0,p-3\sqrt{\frac{p(1-p)}{n}}\right)
+$$
 
 ``` r
 p <- ___
 n <- ___
-d <- c(___, ___, ___)
-
-phat <- d / n
 
 SE <- sqrt(p * (1 - p) / n)
-
-UCL <- p + 3 * SE
-CL  <- p
+UCL <- min(1, p + 3 * SE)
+CL <- p
 LCL <- max(0, p - 3 * SE)
 
-phat > UCL | phat < LCL
+UCL
+CL
+LCL
 ```
 
-### Case 2: p Unknown
+### Case 2: p [Un]{.underline}known
+
+Enter the number defective in each sample in the original order. `m` is the number of samples and `n` is the number inspected per sample. The overall proportion defective is the total defective divided by the total inspected. Use the individual sample size `n` in the standard error formula.
+
+$$
+\bar{p}=\frac{\text{total defective}}{mn}
+$$ $$
+CL=\bar{p},\qquad UCL=\min\left(1,\bar{p}+3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\right)
+$$ $$
+LCL=\max\left(0,\bar{p}-3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\right)
+$$
 
 ``` r
 n <- ___
-d <- c(___, ___, ___)
+d <- c(___, ___, ___) # extend to include every sample
 
 m <- length(d)
-
-phat <- d / n
-pbar <- sum(d) / (m * n)
+total_defective <- sum(d)
+total_inspected <- m * n
+pbar <- total_defective / total_inspected
 
 SE <- sqrt(pbar * (1 - pbar) / n)
-
-UCL <- pbar + 3 * SE
-CL  <- pbar
+UCL <- min(1, pbar + 3 * SE)
+CL <- pbar
 LCL <- max(0, pbar - 3 * SE)
 
+UCL
+CL
+LCL
+```
+
+### Report Limits as Percentages (Either Case)
+
+Multiply by 100 and round_half_up. Replace `2` with the number of decimals requested.
+
+``` r
+round_half_up(UCL * 100, 2)
+round_half_up(LCL * 100, 2)
+round_half_up(CL * 100, 2)
+```
+
+### Identify Out-of-Control Samples (Either Case)
+
+If individual defect counts are provided, calculate each sample proportion and compare it with the control limits. Use the existing `d` vector from Case 2, or enter the sample counts if using Case 1. The `|` operator means OR. `which()` returns the positions of the samples outside the limits, which correspond to sample numbers when the counts are entered in sample-number order.
+
+``` r
+# Enter counts if they have not already been entered:
+d <- c(___, ___, ___)
+
+phat <- d / n
+phat
 phat > UCL | phat < LCL
+which(phat > UCL | phat < LCL)
 ```

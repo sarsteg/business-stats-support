@@ -28,11 +28,11 @@ calculations and round only the final answer as requested.
 ### Quick R reference
 
 | If the question asks for... | Use... |
-|------------------------------------|------------------------------------|
+|----|----|
 | Simple moving average | `mean(tail(actual, k))` |
 | Weighted moving average | `sum(values * weights)` |
 | Simple or adjusted exponential smoothing | Update the forecast sequentially |
-| Forecast accuracy | `mean(error^2)`, `sum(abs(error))/sum(actual)` |
+| Forecast accuracy | `mean(error^2)`, `100*sum(abs(error))/sum(D)` |
 | Seasonal regression coefficients | `coef(lm(y ~ quarter + time, data = dat))` |
 | Sample variance or standard deviation | `var(x)`, `sd(x)` |
 | Right-tail chi-square critical value | `qchisq(1 - alpha, df)` |
@@ -46,7 +46,7 @@ A time series contains observations recorded in chronological order.
 Forecasting uses available information to estimate future observations.
 
 | Pattern | What to look for |
-|------------------------------------|------------------------------------|
+|----|----|
 | Constant level | Values fluctuate around a stable average |
 | Linear positive or negative trend | Sustained increase or decrease at an approximately constant rate |
 | Exponential trend | Increasingly rapid growth or decline |
@@ -61,11 +61,13 @@ indicates nonstationarity. Several patterns can occur together.
 
 ```{r}
 #| echo: false
-# Compare four illustrative patterns
+#| fig-height: 7
+# Compare five illustrative patterns
 t <- 1:24
 set.seed(42)
-old <- par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
+old <- par(mfrow = c(3, 2), mar = c(4, 4, 3, 1))
 plot(t, 30 + 2*t, type = "o", main = "Positive trend", ylab = "Value")
+plot(t, 80 - 2*t, type = "o", main = "Negative trend", ylab = "Value")
 plot(t, rep(c(25, 40, 55, 35), 6), type = "o",
      main = "Seasonality (every 4 periods)", ylab = "Value")
 plot(t, 50 + 10*sin(t/3), type = "o", main = "Longer cycle", ylab = "Value")
@@ -75,7 +77,11 @@ par(old)
 
 When interpreting a graph, look at the overall direction and whether
 peaks and valleys repeat regularly. A single rise or fall is
-insufficient to establish a recurring pattern.
+insufficient to establish a recurring pattern. A trend is a sustained
+change in the overall level, even when individual observations
+fluctuate. Random variation fluctuates irregularly around a level
+without a clear trend or repeating pattern. Seasonality repeats at
+known, fixed intervals; cycles may vary in length.
 
 ## Moving Averages
 
@@ -287,7 +293,7 @@ Let $e_t=D_t-F_t$ be the forecast error and $n$ the number of periods
 with both an actual and forecast value.
 
 | Measure | Formula | Interpretation |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | MAD | $\sum \lvert e_t\rvert/n$ | Average absolute error |
 | MAPE | $(100/n)\sum \lvert e_t\rvert/D_t$ | Average percentage error |
 | MAPD | $100\sum \lvert e_t\rvert/\sum D_t$ | Total absolute error relative to total actual demand |
@@ -583,7 +589,7 @@ without squaring it again. If it asks for $\chi^2_\alpha$, calculate a
 critical value using `qchisq()`. If it asks for the statistic from
 sample data and population variability, use the statistic formula.
 
-#### R template: Sample variability and chi-square statistic
+#### R template: Sample variance, standard deviation, and degrees of freedom
 
 ```{r}
 #| eval: false
@@ -591,13 +597,43 @@ x <- c(8, 10, 12, 14, 16) # replace: raw sample values
 n <- length(x)
 s2 <- var(x)
 s <- sd(x)
-df <- n-1
-c(variance=s2, SD=s, df=df)
-alpha <- .025 # replace: right-tail area if asked for critical value
-qchisq(1-alpha, df)
-sigma <- 4 # replace: population SD if given for statistic
-df*s2/sigma^2
+df <- n - 1
+c(variance = s2, SD = s, df = df)
 ```
+
+#### R template: Critical value from sample data
+
+Use this when the degrees of freedom must be calculated from the sample
+size. If degrees of freedom are given directly, use the critical value
+template above.
+
+```{r}
+#| eval: false
+x <- c(8, 10, 12, 14, 16) # replace: raw sample values
+alpha <- .05 # replace: right-tail area
+df <- length(x) - 1
+df
+qchisq(1 - alpha, df)
+```
+
+#### R template: Chi-square statistic for sample variability
+
+Use this when the question supplies a population standard deviation or
+variance and asks for the chi-square statistic.
+
+```{r}
+#| eval: false
+x <- c(8, 10, 12, 14, 16) # replace: raw sample values
+sigma <- 4 # replace: population standard deviation
+n <- length(x)
+s2 <- var(x)
+df <- n - 1
+stat <- df * s2 / sigma^2
+stat
+```
+
+If population variance is given instead, replace `sigma^2` in the
+calculation with the given population variance.
 
 ## Chi-Square Test for Goodness of Fit
 
@@ -613,6 +649,11 @@ $$H_a:\text{At least one population proportion differs from its specified value.
 
 If all $k$ categories are equally likely, each hypothesized proportion
 is $1/k$.
+
+$$p_i=\\frac{1}{k}\\quad\\text{(equal proportions)}$$
+
+The expected proportion is a probability; the expected frequency is a
+count obtained by multiplying the proportion by the total sample size.
 
 ### Formulas
 
@@ -702,6 +743,7 @@ k <- length(observed)
 probabilities <- rep(1/k, k) # equal proportions
 # For unequal proportions, replace previous line with:
 # probabilities <- c(.50, .30, .20)
+probabilities # display hypothesized proportions
 expected <- sum(observed)*probabilities
 expected # each expected count
 all(expected >= 5)
@@ -710,6 +752,11 @@ df <- k-1
 critical <- qchisq(1-alpha, df)
 p_value <- pchisq(stat, df, lower.tail=FALSE)
 c(statistic=stat, df=df, critical=critical, p_value=p_value)
+
+# TRUE means reject H0; FALSE means fail to reject H0
+stat >= critical
+p_value <= alpha
+
 chisq.test(observed, p=probabilities)
 ```
 
@@ -815,13 +862,21 @@ observed <- matrix(c(45,35,20,
 alpha <- .05 # replace
 expected <- outer(rowSums(observed), colSums(observed))/sum(observed)
 expected
-expected[1,2] # change row and column to requested cell
+
+# Format: expected[row, column]; indexing starts at 1.
+expected[1, 2] # change to requested row and column
+expected[2, 3] # change to another requested cell
 all(expected >= 5)
 stat <- sum((observed-expected)^2/expected)
 df <- (nrow(observed)-1)*(ncol(observed)-1)
 critical <- qchisq(1-alpha, df)
 p_value <- pchisq(stat, df, lower.tail=FALSE)
 c(statistic=stat, df=df, critical=critical, p_value=p_value)
+
+# TRUE means reject H0; FALSE means fail to reject H0
+stat >= critical
+p_value <= alpha
+
 result <- chisq.test(observed, correct=FALSE)
 result
 result$expected
@@ -830,7 +885,7 @@ result$expected
 ## Quick reference: Chi-square decisions
 
 | Problem | Degrees of freedom | Key calculation |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | Sample variance statistic | $n-1$ | $(n-1)s^2/\sigma^2$ |
 | Goodness of fit | $k-1$ | Expected counts = $np_i$ |
 | Association | $(r-1)(c-1)$ | Expected counts = row total times column total divided by grand total |
@@ -843,9 +898,14 @@ evidence against the null hypothesis.
 -   Fail to reject $H_0$ if $p>\alpha$ or $\chi^2<\chi^2_\alpha$.
 
 | Decision | Conclusion wording |
-|------------------------------------|------------------------------------|
+|----|----|
 | Reject | There is sufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
 | Fail to reject | There is insufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
+
+In the R templates, `stat >= critical` checks the critical-value
+decision and `p_value <= alpha` checks the p-value decision. Both should
+give the same result when using full precision. `TRUE` means reject
+$H_0$; `FALSE` means fail to reject $H_0$.
 
 Failure to reject does not establish that the null hypothesis is true.
 Use the significance level from the question, retain unrounded

@@ -174,41 +174,47 @@ window.Quarto = {
     <h2 id="toc-title">Topics</h2>
    
   <ul>
-  <li><a href="#exam-4" id="toc-exam-4" class="nav-link active" data-scroll-target="#exam-4">Exam 4</a>
+  <li><a href="#point-estimates-and-choosing-a-method" id="toc-point-estimates-and-choosing-a-method" class="nav-link active" data-scroll-target="#point-estimates-and-choosing-a-method">1. Point Estimates and Choosing a Method</a></li>
+  <li><a href="#finding-critical-values" id="toc-finding-critical-values" class="nav-link" data-scroll-target="#finding-critical-values">2. Finding Critical Values</a>
   <ul>
-  <li><a href="#mean-σ-known" id="toc-mean-σ-known" class="nav-link" data-scroll-target="#mean-σ-known">1. Mean (σ Known)</a>
-  <ul class="collapse">
+  <li><a href="#confidence-interval-components" id="toc-confidence-interval-components" class="nav-link" data-scroll-target="#confidence-interval-components">Confidence Interval Components</a></li>
+  </ul></li>
+  <li><a href="#mean-σ-known" id="toc-mean-σ-known" class="nav-link" data-scroll-target="#mean-σ-known">3. Mean (σ Known)</a>
+  <ul>
   <li><a href="#formula" id="toc-formula" class="nav-link" data-scroll-target="#formula">Formula</a></li>
   <li><a href="#r-workflow" id="toc-r-workflow" class="nav-link" data-scroll-target="#r-workflow">R Workflow</a></li>
   <li><a href="#what-to-look-for" id="toc-what-to-look-for" class="nav-link" data-scroll-target="#what-to-look-for">What to Look For</a></li>
   </ul></li>
-  <li><a href="#mean-σ-unknown" id="toc-mean-σ-unknown" class="nav-link" data-scroll-target="#mean-σ-unknown">2. Mean (σ Unknown)</a>
-  <ul class="collapse">
+  <li><a href="#mean-σ-unknown" id="toc-mean-σ-unknown" class="nav-link" data-scroll-target="#mean-σ-unknown">4. Mean (σ Unknown)</a>
+  <ul>
   <li><a href="#formula-1" id="toc-formula-1" class="nav-link" data-scroll-target="#formula-1">Formula</a></li>
   <li><a href="#r-workflow-1" id="toc-r-workflow-1" class="nav-link" data-scroll-target="#r-workflow-1">R Workflow</a></li>
   <li><a href="#what-to-look-for-1" id="toc-what-to-look-for-1" class="nav-link" data-scroll-target="#what-to-look-for-1">What to Look For</a></li>
   </ul></li>
-  <li><a href="#population-proportion" id="toc-population-proportion" class="nav-link" data-scroll-target="#population-proportion">3. Population Proportion</a>
-  <ul class="collapse">
+  <li><a href="#required-sample-size-for-a-mean" id="toc-required-sample-size-for-a-mean" class="nav-link" data-scroll-target="#required-sample-size-for-a-mean">5. Required Sample Size for a Mean</a></li>
+  <li><a href="#population-proportion" id="toc-population-proportion" class="nav-link" data-scroll-target="#population-proportion">6. Population Proportion</a>
+  <ul>
   <li><a href="#formula-2" id="toc-formula-2" class="nav-link" data-scroll-target="#formula-2">Formula</a></li>
   <li><a href="#r-workflow-2" id="toc-r-workflow-2" class="nav-link" data-scroll-target="#r-workflow-2">R Workflow</a></li>
   <li><a href="#condition-check" id="toc-condition-check" class="nav-link" data-scroll-target="#condition-check">Condition Check</a></li>
   <li><a href="#what-to-look-for-2" id="toc-what-to-look-for-2" class="nav-link" data-scroll-target="#what-to-look-for-2">What to Look For</a></li>
   </ul></li>
-  <li><a href="#variance-standard-deviation" id="toc-variance-standard-deviation" class="nav-link" data-scroll-target="#variance-standard-deviation">4. Variance / Standard Deviation</a>
-  <ul class="collapse">
+  <li><a href="#required-sample-size-for-a-proportion" id="toc-required-sample-size-for-a-proportion" class="nav-link" data-scroll-target="#required-sample-size-for-a-proportion">7. Required Sample Size for a Proportion</a></li>
+  <li><a href="#variance-standard-deviation" id="toc-variance-standard-deviation" class="nav-link" data-scroll-target="#variance-standard-deviation">8. Variance / Standard Deviation</a>
+  <ul>
   <li><a href="#formula-3" id="toc-formula-3" class="nav-link" data-scroll-target="#formula-3">Formula</a></li>
   <li><a href="#r-workflow-3" id="toc-r-workflow-3" class="nav-link" data-scroll-target="#r-workflow-3">R Workflow</a></li>
   <li><a href="#what-to-look-for-3" id="toc-what-to-look-for-3" class="nav-link" data-scroll-target="#what-to-look-for-3">What to Look For</a></li>
   </ul></li>
-  <li><a href="#x-bar-chart-μ-and-σ-known" id="toc-x-bar-chart-μ-and-σ-known" class="nav-link" data-scroll-target="#x-bar-chart-μ-and-σ-known">5. X-bar Chart (μ and σ Known)</a>
-  <ul class="collapse">
+  <li><a href="#introduction-to-control-charts" id="toc-introduction-to-control-charts" class="nav-link" data-scroll-target="#introduction-to-control-charts">9. Introduction to Control Charts</a></li>
+  <li><a href="#x-bar-chart-μ-and-σ-known" id="toc-x-bar-chart-μ-and-σ-known" class="nav-link" data-scroll-target="#x-bar-chart-μ-and-σ-known">10. X-bar Chart (μ and σ Known)</a>
+  <ul>
   <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas">Formulas</a></li>
   <li><a href="#r-workflow-4" id="toc-r-workflow-4" class="nav-link" data-scroll-target="#r-workflow-4">R Workflow</a></li>
   <li><a href="#check-sample-means" id="toc-check-sample-means" class="nav-link" data-scroll-target="#check-sample-means">Check Sample Means</a></li>
   </ul></li>
-  <li><a href="#x-bar-and-r-charts-σ-unknown" id="toc-x-bar-and-r-charts-σ-unknown" class="nav-link" data-scroll-target="#x-bar-and-r-charts-σ-unknown">6. X-bar and R Charts (σ Unknown)</a>
-  <ul class="collapse">
+  <li><a href="#x-bar-and-r-charts-σ-unknown" id="toc-x-bar-and-r-charts-σ-unknown" class="nav-link" data-scroll-target="#x-bar-and-r-charts-σ-unknown">11. X-bar and R Charts (σ <u>Un</u>known)</a>
+  <ul>
   <li><a href="#r-workflow-5" id="toc-r-workflow-5" class="nav-link" data-scroll-target="#r-workflow-5">R Workflow</a>
   <ul class="collapse">
   <li><a href="#step-1-enter-data" id="toc-step-1-enter-data" class="nav-link" data-scroll-target="#step-1-enter-data">Step 1: Enter Data</a></li>
@@ -217,12 +223,14 @@ window.Quarto = {
   <li><a href="#step-4-compute-limits" id="toc-step-4-compute-limits" class="nav-link" data-scroll-target="#step-4-compute-limits">Step 4: Compute Limits</a></li>
   <li><a href="#step-5-check-control" id="toc-step-5-check-control" class="nav-link" data-scroll-target="#step-5-check-control">Step 5: Check Control</a></li>
   </ul></li>
+  <li><a href="#when-summary-statistics-are-provided" id="toc-when-summary-statistics-are-provided" class="nav-link" data-scroll-target="#when-summary-statistics-are-provided">When Summary Statistics Are Provided</a></li>
   </ul></li>
-  <li><a href="#p-chart" id="toc-p-chart" class="nav-link" data-scroll-target="#p-chart">7. p-Chart</a>
-  <ul class="collapse">
+  <li><a href="#p-chart" id="toc-p-chart" class="nav-link" data-scroll-target="#p-chart">12. p-Chart</a>
+  <ul>
   <li><a href="#case-1-p-known" id="toc-case-1-p-known" class="nav-link" data-scroll-target="#case-1-p-known">Case 1: p Known</a></li>
-  <li><a href="#case-2-p-unknown" id="toc-case-2-p-unknown" class="nav-link" data-scroll-target="#case-2-p-unknown">Case 2: p Unknown</a></li>
-  </ul></li>
+  <li><a href="#case-2-p-unknown" id="toc-case-2-p-unknown" class="nav-link" data-scroll-target="#case-2-p-unknown">Case 2: p <u>Un</u>known</a></li>
+  <li><a href="#report-limits-as-percentages-either-case" id="toc-report-limits-as-percentages-either-case" class="nav-link" data-scroll-target="#report-limits-as-percentages-either-case">Report Limits as Percentages (Either Case)</a></li>
+  <li><a href="#identify-out-of-control-samples-either-case" id="toc-identify-out-of-control-samples-either-case" class="nav-link" data-scroll-target="#identify-out-of-control-samples-either-case">Identify Out-of-Control Samples (Either Case)</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -253,10 +261,146 @@ window.Quarto = {
 </header>
 
 
-<section id="exam-4" class="level1">
-<h1>Exam 4</h1>
+<p>Use this guide to identify the appropriate method, enter the information from a problem, and perform the calculations in R. Replace <code>___</code> with the values from your own problem. Set the confidence level as a decimal. Round final answers as requested. The code is provided as a reference and is not executed automatically.</p>
+<section id="point-estimates-and-choosing-a-method" class="level2">
+<h2 class="anchored" data-anchor-id="point-estimates-and-choosing-a-method">1. Point Estimates and Choosing a Method</h2>
+<p>A point estimate is a single sample statistic used to estimate a population parameter. A confidence interval gives a range of plausible values for that parameter.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Population parameter</th>
+<th>Point estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean (<span class="math inline">\(\mu\)</span>)</td>
+<td>Sample mean (<span class="math inline">\(\bar{x}\)</span>)</td>
+</tr>
+<tr class="even">
+<td>Proportion (<span class="math inline">\(p\)</span>)</td>
+<td>Sample proportion (<span class="math inline">\(\hat{p}=x/n\)</span>)</td>
+</tr>
+<tr class="odd">
+<td>Variance (<span class="math inline">\(\sigma^2\)</span>)</td>
+<td>Sample variance (<span class="math inline">\(s^2\)</span>)</td>
+</tr>
+<tr class="even">
+<td>Standard deviation (<span class="math inline">\(\sigma\)</span>)</td>
+<td>Sample standard deviation (<span class="math inline">\(s\)</span>), commonly used</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 47%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What is being requested?</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A single estimate</td>
+<td>Point estimate</td>
+</tr>
+<tr class="even">
+<td>An interval for a mean, population SD known</td>
+<td>z-confidence interval</td>
+</tr>
+<tr class="odd">
+<td>An interval for a mean, population SD unknown</td>
+<td>t-confidence interval</td>
+</tr>
+<tr class="even">
+<td>An interval for a proportion</td>
+<td>z-confidence interval for a proportion</td>
+</tr>
+<tr class="odd">
+<td>An interval for variance or standard deviation</td>
+<td>Chi-square confidence interval</td>
+</tr>
+<tr class="even">
+<td>Number of observations needed</td>
+<td>Required sample size</td>
+</tr>
+<tr class="odd">
+<td>Control limits for sample means</td>
+<td>X-bar chart</td>
+</tr>
+<tr class="even">
+<td>Control limits for sample ranges</td>
+<td>R chart</td>
+</tr>
+<tr class="odd">
+<td>Control limits for proportions defective</td>
+<td>p-chart</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="finding-critical-values" class="level2">
+<h2 class="anchored" data-anchor-id="finding-critical-values">2. Finding Critical Values</h2>
+<p>The total area under a probability distribution is 1. By default, <code>qnorm()</code> and <code>qt()</code> take the cumulative area to the <strong>left</strong> of the requested value. For a right-tail area, subtract that area from 1. A small right-tail area corresponds to a positive z- or t-value, and a small left-tail area corresponds to a negative value.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 34%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Given information</th>
+<th>z-value</th>
+<th>t-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Left-tail area</td>
+<td><code>qnorm(area)</code></td>
+<td><code>qt(area, df)</code></td>
+</tr>
+<tr class="even">
+<td>Right-tail area</td>
+<td><code>qnorm(1 - area)</code></td>
+<td><code>qt(1 - area, df)</code></td>
+</tr>
+<tr class="odd">
+<td>Central confidence level</td>
+<td><code>qnorm((1 + conf_level)/2)</code></td>
+<td><code>qt((1 + conf_level)/2, df)</code></td>
+</tr>
+<tr class="even">
+<td>Total area in both tails</td>
+<td><code>qnorm(1 - area/2)</code></td>
+<td><code>qt(1 - area/2, df)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows return the positive critical value. The negative critical value is its opposite. For a t-value, use the degrees of freedom provided, or calculate <code>n - 1</code> when constructing a one-sample mean interval. In a t-table, match the degrees of freedom row with the appropriate one-tail or two-tail probability column.</p>
+<section id="confidence-interval-components" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-interval-components">Confidence Interval Components</h3>
+<ul>
+<li>Confidence level: the central area, expressed as a decimal.</li>
+<li>Alpha (<span class="math inline">\(\alpha\)</span>): total area outside the interval, calculated as <code>1 - conf_level</code>.</li>
+<li>Critical value: the cutoff with area <span class="math inline">\(\alpha/2\)</span> to its right.</li>
+<li>Standard error (SE): estimated or known variability of the sampling distribution.</li>
+<li>Margin of error (<span class="math inline">\(E\)</span>): critical value multiplied by the standard error.</li>
+<li>Endpoints: point estimate minus and plus the margin of error.</li>
+</ul>
+</section>
+</section>
 <section id="mean-σ-known" class="level2">
-<h2 class="anchored" data-anchor-id="mean-σ-known">1. Mean (σ Known)</h2>
+<h2 class="anchored" data-anchor-id="mean-σ-known">3. Mean (σ Known)</h2>
+<p>Use this method when estimating a population mean and the population standard deviation is provided. Identify the sample mean (<code>xbar</code>), population standard deviation (<code>sigma</code>), sample size (<code>n</code>), and confidence level. Observations should be random and independent, with an approximately normal population or a sufficiently large sample.</p>
 <section id="formula" class="level3">
 <h3 class="anchored" data-anchor-id="formula">Formula</h3>
 <p><span class="math display">\[
@@ -291,7 +435,8 @@ window.Quarto = {
 </section>
 </section>
 <section id="mean-σ-unknown" class="level2">
-<h2 class="anchored" data-anchor-id="mean-σ-unknown">2. Mean (σ Unknown)</h2>
+<h2 class="anchored" data-anchor-id="mean-σ-unknown">4. Mean (σ Unknown)</h2>
+<p>Use this method when estimating a population mean and the sample standard deviation is provided instead of the population standard deviation. Use <code>s</code> for the sample standard deviation and <code>df &lt;- n - 1</code>. Observations should be random and independent. For small samples, the population should be approximately normal; larger samples are generally more robust to nonnormality.</p>
 <section id="formula-1" class="level3">
 <h3 class="anchored" data-anchor-id="formula-1">Formula</h3>
 <p><span class="math display">\[
@@ -326,8 +471,35 @@ window.Quarto = {
 </ul>
 </section>
 </section>
+<section id="required-sample-size-for-a-mean" class="level2">
+<h2 class="anchored" data-anchor-id="required-sample-size-for-a-mean">5. Required Sample Size for a Mean</h2>
+<p>Look for phrases such as “how many observations,” “within,” “accuracy,” or “error of at most.” The requested accuracy is the maximum margin of error <span class="math inline">\(E\)</span>, in the same units as the mean. Use the known or planning population standard deviation and the desired confidence level.</p>
+<p><span class="math display">\[
+n = \left(\frac{z_{\alpha/2}\sigma}{E}\right)^2
+\]</span></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> ___</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> ___</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> (z <span class="sc">*</span> sigma <span class="sc">/</span> E)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>n</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>(n)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Always round the calculated sample size upward to meet the requested precision. <code>ceiling()</code> returns the smallest integer greater than or equal to the calculated value.</p>
+</section>
 <section id="population-proportion" class="level2">
-<h2 class="anchored" data-anchor-id="population-proportion">3. Population Proportion</h2>
+<h2 class="anchored" data-anchor-id="population-proportion">6. Population Proportion</h2>
+<p>Use this method when estimating a fraction, percentage, or proportion. A success is the outcome of interest, even if it is undesirable. If the count of successes is provided, use it directly. If the count of failures is given, subtract it from the total sample size.</p>
+<p><span class="math display">\[
+\hat{p}=\frac{x}{n}, \qquad x=n-\text{number of failures}\quad\text{(if failures are given)}
+\]</span></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If the count of failures is given:</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> ___</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>failures <span class="ot">&lt;-</span> ___</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> n <span class="sc">-</span> failures</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>For this course review, round the point estimate to three decimal places before calculating the interval when the question requests a three-decimal point estimate first. This matches the course answer-key convention. Ordinarily, retaining full precision until the final result is preferred. Use actual success and failure counts for the condition check.</p>
 <section id="formula-2" class="level3">
 <h3 class="anchored" data-anchor-id="formula-2">Formula</h3>
 <p><span class="math display">\[
@@ -336,29 +508,32 @@ window.Quarto = {
 </section>
 <section id="r-workflow-2" class="level3">
 <h3 class="anchored" data-anchor-id="r-workflow-2">R Workflow</h3>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x          <span class="ot">&lt;-</span> ___   <span class="co"># number of successes</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>n          <span class="ot">&lt;-</span> ___</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> <span class="fu">round</span>(x <span class="sc">/</span> n, <span class="dv">3</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>z     <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(phat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> phat) <span class="sc">/</span> n)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>E  <span class="ot">&lt;-</span> z <span class="sc">*</span> SE</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>lower <span class="ot">&lt;-</span> phat <span class="sc">-</span> E</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>upper <span class="ot">&lt;-</span> phat <span class="sc">+</span> E</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>lower</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>upper</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x          <span class="ot">&lt;-</span> ___   <span class="co"># number of successes</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>n          <span class="ot">&lt;-</span> ___</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> x <span class="sc">/</span> n</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># If the question requires the three-decimal point estimate first:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> <span class="fu">round_half_up</span>(phat, <span class="dv">3</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>phat</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>z     <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(phat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> phat) <span class="sc">/</span> n)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>E  <span class="ot">&lt;-</span> z <span class="sc">*</span> SE</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>lower <span class="ot">&lt;-</span> phat <span class="sc">-</span> E</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>upper <span class="ot">&lt;-</span> phat <span class="sc">+</span> E</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>lower</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>upper</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="condition-check" class="level3">
 <h3 class="anchored" data-anchor-id="condition-check">Condition Check</h3>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n <span class="sc">*</span> phat</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>n <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> phat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Both should be ≥ 10</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>x</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>n <span class="sc">-</span> x</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Both should be ≥ 10. Observations should also be random and independent.</p>
 </section>
 <section id="what-to-look-for-2" class="level3">
 <h3 class="anchored" data-anchor-id="what-to-look-for-2">What to Look For</h3>
@@ -367,8 +542,27 @@ window.Quarto = {
 </ul>
 </section>
 </section>
+<section id="required-sample-size-for-a-proportion" class="level2">
+<h2 class="anchored" data-anchor-id="required-sample-size-for-a-proportion">7. Required Sample Size for a Proportion</h2>
+<p>Use this method when the question asks how many observations are needed to estimate a proportion or percentage with a specified accuracy. Convert percentages to decimals before calculating. If a prior estimate is available, use it as the planning value <code>p</code>. If no prior estimate is available, use 0.50, which produces the largest required sample size.</p>
+<p><span class="math display">\[
+n=\frac{z_{\alpha/2}^2p(1-p)}{E^2}
+\]</span></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> ___          <span class="co"># prior estimate, or 0.50 if unavailable</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> ___          <span class="co"># maximum margin of error as a decimal</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> ___</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> z<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> E<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>n</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>(n)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Round upward to the next whole number if the calculated sample size is not already an integer.</p>
+</section>
 <section id="variance-standard-deviation" class="level2">
-<h2 class="anchored" data-anchor-id="variance-standard-deviation">4. Variance / Standard Deviation</h2>
+<h2 class="anchored" data-anchor-id="variance-standard-deviation">8. Variance / Standard Deviation</h2>
+<p>Use this method for random, independent observations from a normally distributed population. The chi-square subscripts in the formula denote right-tail areas; <code>qchisq()</code> uses left-tail probabilities by default. To obtain a standard deviation interval, take the square root of each variance endpoint.</p>
 <section id="formula-3" class="level3">
 <h3 class="anchored" data-anchor-id="formula-3">Formula</h3>
 <p><span class="math display">\[
@@ -377,28 +571,28 @@ window.Quarto = {
 </section>
 <section id="r-workflow-3" class="level3">
 <h3 class="anchored" data-anchor-id="r-workflow-3">R Workflow</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>s          <span class="ot">&lt;-</span> ___</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>n          <span class="ot">&lt;-</span> ___</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>df    <span class="ot">&lt;-</span> n <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>chi_upper <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>, df)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>chi_lower <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(alpha<span class="sc">/</span><span class="dv">2</span>, df)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> s<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>lower_var <span class="ot">&lt;-</span> (df <span class="sc">*</span> s2) <span class="sc">/</span> chi_upper</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>upper_var <span class="ot">&lt;-</span> (df <span class="sc">*</span> s2) <span class="sc">/</span> chi_lower</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>lower_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(lower_var)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>upper_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(upper_var)</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>lower_var</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>upper_var</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>lower_sd</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>upper_sd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>s          <span class="ot">&lt;-</span> ___</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n          <span class="ot">&lt;-</span> ___</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>conf_level <span class="ot">&lt;-</span> <span class="fl">0.95</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> conf_level</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>df    <span class="ot">&lt;-</span> n <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>chi_upper <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(<span class="dv">1</span> <span class="sc">-</span> alpha<span class="sc">/</span><span class="dv">2</span>, df)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>chi_lower <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(alpha<span class="sc">/</span><span class="dv">2</span>, df)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> s<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>lower_var <span class="ot">&lt;-</span> (df <span class="sc">*</span> s2) <span class="sc">/</span> chi_upper</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>upper_var <span class="ot">&lt;-</span> (df <span class="sc">*</span> s2) <span class="sc">/</span> chi_lower</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>lower_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(lower_var)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>upper_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(upper_var)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>lower_var</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>upper_var</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>lower_sd</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>upper_sd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="what-to-look-for-3" class="level3">
 <h3 class="anchored" data-anchor-id="what-to-look-for-3">What to Look For</h3>
@@ -408,8 +602,14 @@ window.Quarto = {
 </ul>
 </section>
 </section>
+<section id="introduction-to-control-charts" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-control-charts">9. Introduction to Control Charts</h2>
+<p>Control charts monitor process statistics across successive samples. The centerline represents the process target or estimated process average. The upper and lower control limits identify unusually large or small sample statistics. A point outside either limit signals a possible out-of-control process. These limits describe process monitoring, whereas confidence intervals estimate unknown parameters.</p>
+<p>Choose the chart based on the statistic being monitored: sample mean (X-bar), sample range (R), or proportion defective (p). The sample size <code>n</code> is the number of observations in each sample, not the number of samples collected.</p>
+</section>
 <section id="x-bar-chart-μ-and-σ-known" class="level2">
-<h2 class="anchored" data-anchor-id="x-bar-chart-μ-and-σ-known">5. X-bar Chart (μ and σ Known)</h2>
+<h2 class="anchored" data-anchor-id="x-bar-chart-μ-and-σ-known">10. X-bar Chart (μ and σ Known)</h2>
+<p>Use the historical process mean and population standard deviation when both are given. The three-sigma limits are three standard errors above and below the process mean.</p>
 <section id="formulas" class="level3">
 <h3 class="anchored" data-anchor-id="formulas">Formulas</h3>
 <p><span class="math display">\[
@@ -424,140 +624,284 @@ LCL = \mu - 3\frac{\sigma}{\sqrt{n}}
 </section>
 <section id="r-workflow-4" class="level3">
 <h3 class="anchored" data-anchor-id="r-workflow-4">R Workflow</h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> ___</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> ___</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>n     <span class="ot">&lt;-</span> ___</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>CL  <span class="ot">&lt;-</span> mu</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> mu <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>UCL</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>CL</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>mu    <span class="ot">&lt;-</span> ___</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> ___</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>n     <span class="ot">&lt;-</span> ___</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> mu <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> SE</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>CL  <span class="ot">&lt;-</span> mu</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> mu <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> SE</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>UCL</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>CL</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="check-sample-means" class="level3">
 <h3 class="anchored" data-anchor-id="check-sample-means">Check Sample Means</h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&gt;</span> UCL</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&lt;</span> LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&gt;</span> UCL</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&lt;</span> LCL</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(xbar <span class="sc">&gt;</span> UCL <span class="sc">|</span> xbar <span class="sc">&lt;</span> LCL)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 </section>
 <section id="x-bar-and-r-charts-σ-unknown" class="level2">
-<h2 class="anchored" data-anchor-id="x-bar-and-r-charts-σ-unknown">6. X-bar and R Charts (σ Unknown)</h2>
+<h2 class="anchored" data-anchor-id="x-bar-and-r-charts-σ-unknown">11. X-bar and R Charts (σ <u>Un</u>known)</h2>
+<p>When the historical standard deviation is unknown, use the average sample range and the appropriate control-chart constants. The X-bar chart monitors sample means; the R chart monitors within-sample ranges.</p>
+<p><span class="math display">\[
+UCL_{\bar{x}}=\bar{\bar{x}}+A_2\bar{R},\quad CL_{\bar{x}}=\bar{\bar{x}},\quad LCL_{\bar{x}}=\bar{\bar{x}}-A_2\bar{R}
+\]</span></p>
+<p><span class="math display">\[
+UCL_R=D_4\bar{R},\quad CL_R=\bar{R},\quad LCL_R=D_3\bar{R}
+\]</span></p>
 <section id="r-workflow-5" class="level3">
 <h3 class="anchored" data-anchor-id="r-workflow-5">R Workflow</h3>
 <section id="step-1-enter-data" class="level4">
 <h4 class="anchored" data-anchor-id="step-1-enter-data">Step 1: Enter Data</h4>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>), <span class="at">nrow =</span> ___, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  ___, ___, ___</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>), <span class="at">nrow =</span> ___, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="step-2-compute-statistics" class="level4">
 <h4 class="anchored" data-anchor-id="step-2-compute-statistics">Step 2: Compute Statistics</h4>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(data)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>R    <span class="ot">&lt;-</span> <span class="fu">apply</span>(data, <span class="dv">1</span>, <span class="cf">function</span>(x) <span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>xbarbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(xbar)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>Rbar    <span class="ot">&lt;-</span> <span class="fu">mean</span>(R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(data)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>R    <span class="ot">&lt;-</span> <span class="fu">apply</span>(data, <span class="dv">1</span>, <span class="cf">function</span>(x) <span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>xbarbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(xbar)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Rbar    <span class="ot">&lt;-</span> <span class="fu">mean</span>(R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="step-3-get-constants-from-table-in-your-notes" class="level4">
 <h4 class="anchored" data-anchor-id="step-3-get-constants-from-table-in-your-notes">Step 3: Get Constants (from table in your notes)</h4>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>A2 <span class="ot">&lt;-</span> ___</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>D3 <span class="ot">&lt;-</span> ___</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>D4 <span class="ot">&lt;-</span> ___</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>A2 <span class="ot">&lt;-</span> ___</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>D3 <span class="ot">&lt;-</span> ___</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>D4 <span class="ot">&lt;-</span> ___</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Select constants using the number of observations <strong>within each sample</strong>. If the sample size is absent from this table, consult the full control-chart table in your course notes. Do not approximate the constants.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">A2</th>
+<th style="text-align: right;">D3</th>
+<th style="text-align: right;">D4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.880</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">3.267</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.023</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.574</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.282</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.577</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.114</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.483</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.004</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.419</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">1.924</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.373</td>
+<td style="text-align: right;">0.136</td>
+<td style="text-align: right;">1.864</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.337</td>
+<td style="text-align: right;">0.184</td>
+<td style="text-align: right;">1.816</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.308</td>
+<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">1.777</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.223</td>
+<td style="text-align: right;">0.348</td>
+<td style="text-align: right;">1.652</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.180</td>
+<td style="text-align: right;">0.414</td>
+<td style="text-align: right;">1.586</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0.153</td>
+<td style="text-align: right;">0.459</td>
+<td style="text-align: right;">1.541</td>
+</tr>
+</tbody>
+</table>
+<p>Or, use the function below:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>spc_factors <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">n  =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">10</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">A2 =</span> <span class="fu">c</span>(<span class="fl">1.880</span>, <span class="fl">1.023</span>, <span class="fl">0.729</span>, <span class="fl">0.577</span>, <span class="fl">0.483</span>, <span class="fl">0.419</span>, <span class="fl">0.373</span>, <span class="fl">0.337</span>, <span class="fl">0.308</span>),</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">D3 =</span> <span class="fu">c</span>(<span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.076</span>, <span class="fl">0.136</span>, <span class="fl">0.184</span>, <span class="fl">0.223</span>),</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">D4 =</span> <span class="fu">c</span>(<span class="fl">3.267</span>, <span class="fl">2.574</span>, <span class="fl">2.282</span>, <span class="fl">2.114</span>, <span class="fl">2.004</span>, <span class="fl">1.924</span>, <span class="fl">1.864</span>, <span class="fl">1.816</span>, <span class="fl">1.777</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>spc_factors</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>get_constants <span class="ot">&lt;-</span><span class="cf">function</span>(n) {</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  table_values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">n  =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">A2 =</span> <span class="fu">c</span>(<span class="fl">1.880</span>, <span class="fl">1.023</span>, <span class="fl">0.729</span>, <span class="fl">0.577</span>, <span class="fl">0.483</span>, <span class="fl">0.419</span>, <span class="fl">0.373</span>, <span class="fl">0.337</span>, <span class="fl">0.308</span>, <span class="fl">0.223</span>, <span class="fl">0.180</span>, <span class="fl">0.153</span>),</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">D3 =</span> <span class="fu">c</span>(<span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.076</span>, <span class="fl">0.136</span>, <span class="fl">0.184</span>, <span class="fl">0.223</span>, <span class="fl">0.348</span>, <span class="fl">0.414</span>, <span class="fl">0.459</span>),</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">D4 =</span> <span class="fu">c</span>(<span class="fl">3.267</span>, <span class="fl">2.574</span>, <span class="fl">2.282</span>, <span class="fl">2.114</span>, <span class="fl">2.004</span>, <span class="fl">1.924</span>, <span class="fl">1.864</span>, <span class="fl">1.816</span>, <span class="fl">1.777</span>, <span class="fl">1.652</span>, <span class="fl">1.586</span>, <span class="fl">1.541</span>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">%in%</span> table_values<span class="sc">$</span>n) {</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    result <span class="ot">&lt;-</span> table_values[table_values<span class="sc">$</span>n <span class="sc">==</span> n, ]</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    result <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">n =</span> n,</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">A2 =</span> <span class="fl">0.75</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n)),</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">D3 =</span> <span class="fu">max</span>(<span class="dv">0</span>, <span class="fl">1.55</span> <span class="sc">-</span> <span class="fl">0.0015</span> <span class="sc">*</span> n),</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">D4 =</span> <span class="fl">0.45</span> <span class="sc">+</span> <span class="fl">0.001</span> <span class="sc">*</span> n</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  result</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># copy and paste</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># be sure to RUN the code before trying to use the function</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>get_constants <span class="ot">&lt;-</span><span class="cf">function</span>(n) {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  table_values <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n  =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">A2 =</span> <span class="fu">c</span>(<span class="fl">1.880</span>, <span class="fl">1.023</span>, <span class="fl">0.729</span>, <span class="fl">0.577</span>, <span class="fl">0.483</span>, <span class="fl">0.419</span>, <span class="fl">0.373</span>, <span class="fl">0.337</span>, <span class="fl">0.308</span>, <span class="fl">0.223</span>, <span class="fl">0.180</span>, <span class="fl">0.153</span>),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">D3 =</span> <span class="fu">c</span>(<span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.000</span>, <span class="fl">0.076</span>, <span class="fl">0.136</span>, <span class="fl">0.184</span>, <span class="fl">0.223</span>, <span class="fl">0.348</span>, <span class="fl">0.414</span>, <span class="fl">0.459</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">D4 =</span> <span class="fu">c</span>(<span class="fl">3.267</span>, <span class="fl">2.574</span>, <span class="fl">2.282</span>, <span class="fl">2.114</span>, <span class="fl">2.004</span>, <span class="fl">1.924</span>, <span class="fl">1.864</span>, <span class="fl">1.816</span>, <span class="fl">1.777</span>, <span class="fl">1.652</span>, <span class="fl">1.586</span>, <span class="fl">1.541</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">%in%</span> table_values<span class="sc">$</span>n) {</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    result <span class="ot">&lt;-</span> table_values[table_values<span class="sc">$</span>n <span class="sc">==</span> n, ]</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    result <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">n =</span> n,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">A2 =</span> <span class="fl">0.75</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n)),</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">D3 =</span> <span class="fu">max</span>(<span class="dv">0</span>, <span class="fl">1.55</span> <span class="sc">-</span> <span class="fl">0.0015</span> <span class="sc">*</span> n),</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">D4 =</span> <span class="fl">0.45</span> <span class="sc">+</span> <span class="fl">0.001</span> <span class="sc">*</span> n</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  result</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"get_constants function ready to use!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="step-4-compute-limits" class="level4">
 <h4 class="anchored" data-anchor-id="step-4-compute-limits">Step 4: Compute Limits</h4>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>UCL_xbar <span class="ot">&lt;-</span> xbarbar <span class="sc">+</span> A2 <span class="sc">*</span> Rbar</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>CL_xbar  <span class="ot">&lt;-</span> xbarbar</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>LCL_xbar <span class="ot">&lt;-</span> xbarbar <span class="sc">-</span> A2 <span class="sc">*</span> Rbar</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>UCL_R <span class="ot">&lt;-</span> D4 <span class="sc">*</span> Rbar</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>CL_R  <span class="ot">&lt;-</span> Rbar</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>LCL_R <span class="ot">&lt;-</span> D3 <span class="sc">*</span> Rbar</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>UCL_xbar <span class="ot">&lt;-</span> xbarbar <span class="sc">+</span> A2 <span class="sc">*</span> Rbar</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>CL_xbar  <span class="ot">&lt;-</span> xbarbar</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>LCL_xbar <span class="ot">&lt;-</span> xbarbar <span class="sc">-</span> A2 <span class="sc">*</span> Rbar</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>UCL_R <span class="ot">&lt;-</span> D4 <span class="sc">*</span> Rbar</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>CL_R  <span class="ot">&lt;-</span> Rbar</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>LCL_R <span class="ot">&lt;-</span> D3 <span class="sc">*</span> Rbar</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>UCL_xbar</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>CL_xbar</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>LCL_xbar</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>UCL_R</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>CL_R</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>LCL_R</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="step-5-check-control" class="level4">
 <h4 class="anchored" data-anchor-id="step-5-check-control">Step 5: Check Control</h4>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&gt;</span> UCL_xbar <span class="sc">|</span> xbar <span class="sc">&lt;</span> LCL_xbar</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>R <span class="sc">&gt;</span> UCL_R <span class="sc">|</span> R <span class="sc">&lt;</span> LCL_R</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>xbar <span class="sc">&gt;</span> UCL_xbar <span class="sc">|</span> xbar <span class="sc">&lt;</span> LCL_xbar</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>R <span class="sc">&gt;</span> UCL_R <span class="sc">|</span> R <span class="sc">&lt;</span> LCL_R</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(xbar <span class="sc">&gt;</span> UCL_xbar <span class="sc">|</span> xbar <span class="sc">&lt;</span> LCL_xbar)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(R <span class="sc">&gt;</span> UCL_R <span class="sc">|</span> R <span class="sc">&lt;</span> LCL_R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
+</section>
+<section id="when-summary-statistics-are-provided" class="level3">
+<h3 class="anchored" data-anchor-id="when-summary-statistics-are-provided">When Summary Statistics Are Provided</h3>
+<p>If the average sample range is already given, enter it directly. For an R chart, the process mean and the constant <code>A2</code> are unnecessary. Select <code>D3</code> and <code>D4</code> from the table using the sample size.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Rbar <span class="ot">&lt;-</span> ___</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>D3 <span class="ot">&lt;-</span> ___</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>D4 <span class="ot">&lt;-</span> ___</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>CL_R <span class="ot">&lt;-</span> Rbar</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>UCL_R <span class="ot">&lt;-</span> D4 <span class="sc">*</span> Rbar</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>LCL_R <span class="ot">&lt;-</span> D3 <span class="sc">*</span> Rbar</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>CL_R</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>UCL_R</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>LCL_R</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If both the grand mean and average range are provided and an X-bar chart is requested, enter <code>xbarbar</code> and <code>Rbar</code> directly and use the X-bar formulas above with <code>A2</code>.</p>
 </section>
 </section>
 <section id="p-chart" class="level2">
-<h2 class="anchored" data-anchor-id="p-chart">7. p-Chart</h2>
+<h2 class="anchored" data-anchor-id="p-chart">12. p-Chart</h2>
+<p>Use a p-chart for a process with items classified into two categories, such as defective and nondefective. Use the historical proportion if given; otherwise estimate the overall proportion from all samples. The workflows below assume equal sample sizes. Convert percentages to decimals before calculating. Control limits must lie between 0 and 1: <code>max(0, ...)</code> prevents a negative lower limit and <code>min(1, ...)</code> prevents an upper limit greater than 1.</p>
 <section id="case-1-p-known" class="level3">
 <h3 class="anchored" data-anchor-id="case-1-p-known">Case 1: p Known</h3>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> ___</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> ___</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> d <span class="sc">/</span> n</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> p <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> SE</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>CL  <span class="ot">&lt;-</span> p</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">0</span>, p <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>phat <span class="sc">&gt;</span> UCL <span class="sc">|</span> phat <span class="sc">&lt;</span> LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Use the historical population proportion as the centerline. Individual sample counts are not needed if the question only asks for control limits.</p>
+<p><span class="math display">\[
+CL=p,\qquad UCL=\min\left(1,p+3\sqrt{\frac{p(1-p)}{n}}\right)
+\]</span> <span class="math display">\[
+LCL=\max\left(0,p-3\sqrt{\frac{p(1-p)}{n}}\right)
+\]</span></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> ___</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> ___</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="dv">1</span>, p <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>CL <span class="ot">&lt;-</span> p</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">0</span>, p <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>UCL</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>CL</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="case-2-p-unknown" class="level3">
-<h3 class="anchored" data-anchor-id="case-2-p-unknown">Case 2: p Unknown</h3>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> ___</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">length</span>(d)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> d <span class="sc">/</span> n</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>pbar <span class="ot">&lt;-</span> <span class="fu">sum</span>(d) <span class="sc">/</span> (m <span class="sc">*</span> n)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(pbar <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pbar) <span class="sc">/</span> n)</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> pbar <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> SE</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>CL  <span class="ot">&lt;-</span> pbar</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">0</span>, pbar <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>phat <span class="sc">&gt;</span> UCL <span class="sc">|</span> phat <span class="sc">&lt;</span> LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-
-
+<h3 class="anchored" data-anchor-id="case-2-p-unknown">Case 2: p <u>Un</u>known</h3>
+<p>Enter the number defective in each sample in the original order. <code>m</code> is the number of samples and <code>n</code> is the number inspected per sample. The overall proportion defective is the total defective divided by the total inspected. Use the individual sample size <code>n</code> in the standard error formula.</p>
+<p><span class="math display">\[
+\bar{p}=\frac{\text{total defective}}{mn}
+\]</span> <span class="math display">\[
+CL=\bar{p},\qquad UCL=\min\left(1,\bar{p}+3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\right)
+\]</span> <span class="math display">\[
+LCL=\max\left(0,\bar{p}-3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\right)
+\]</span></p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> ___</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___) <span class="co"># extend to include every sample</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">length</span>(d)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>total_defective <span class="ot">&lt;-</span> <span class="fu">sum</span>(d)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>total_inspected <span class="ot">&lt;-</span> m <span class="sc">*</span> n</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>pbar <span class="ot">&lt;-</span> total_defective <span class="sc">/</span> total_inspected</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(pbar <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> pbar) <span class="sc">/</span> n)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>UCL <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="dv">1</span>, pbar <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>CL <span class="ot">&lt;-</span> pbar</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>LCL <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="dv">0</span>, pbar <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> SE)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>UCL</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>CL</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>LCL</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
+<section id="report-limits-as-percentages-either-case" class="level3">
+<h3 class="anchored" data-anchor-id="report-limits-as-percentages-either-case">Report Limits as Percentages (Either Case)</h3>
+<p>Multiply by 100 and round_half_up. Replace <code>2</code> with the number of decimals requested.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round_half_up</span>(UCL <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round_half_up</span>(LCL <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round_half_up</span>(CL <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="identify-out-of-control-samples-either-case" class="level3">
+<h3 class="anchored" data-anchor-id="identify-out-of-control-samples-either-case">Identify Out-of-Control Samples (Either Case)</h3>
+<p>If individual defect counts are provided, calculate each sample proportion and compare it with the control limits. Use the existing <code>d</code> vector from Case 2, or enter the sample counts if using Case 1. The <code>|</code> operator means OR. <code>which()</code> returns the positions of the samples outside the limits, which correspond to sample numbers when the counts are entered in sample-number order.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Enter counts if they have not already been entered:</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(___, ___, ___)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>phat <span class="ot">&lt;-</span> d <span class="sc">/</span> n</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>phat</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>phat <span class="sc">&gt;</span> UCL <span class="sc">|</span> phat <span class="sc">&lt;</span> LCL</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(phat <span class="sc">&gt;</span> UCL <span class="sc">|</span> phat <span class="sc">&lt;</span> LCL)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+
+
 </section>
 </section>
 
