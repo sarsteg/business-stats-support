@@ -28,7 +28,7 @@ calculations and round only the final answer as requested.
 ### Quick R reference
 
 | If the question asks for... | Use... |
-|----|----|
+|------------------------------------|------------------------------------|
 | Simple moving average | `mean(tail(actual, k))` |
 | Weighted moving average | `sum(values * weights)` |
 | Simple or adjusted exponential smoothing | Update the forecast sequentially |
@@ -46,7 +46,7 @@ A time series contains observations recorded in chronological order.
 Forecasting uses available information to estimate future observations.
 
 | Pattern | What to look for |
-|----|----|
+|------------------------------------|------------------------------------|
 | Constant level | Values fluctuate around a stable average |
 | Linear positive or negative trend | Sustained increase or decrease at an approximately constant rate |
 | Exponential trend | Increasingly rapid growth or decline |
@@ -293,7 +293,7 @@ Let $e_t=D_t-F_t$ be the forecast error and $n$ the number of periods
 with both an actual and forecast value.
 
 | Measure | Formula | Interpretation |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | MAD | $\sum \lvert e_t\rvert/n$ | Average absolute error |
 | MAPE | $(100/n)\sum \lvert e_t\rvert/D_t$ | Average percentage error |
 | MAPD | $100\sum \lvert e_t\rvert/\sum D_t$ | Total absolute error relative to total actual demand |
@@ -650,7 +650,7 @@ $$H_a:\text{At least one population proportion differs from its specified value.
 If all $k$ categories are equally likely, each hypothesized proportion
 is $1/k$.
 
-$$p_i=\\frac{1}{k}\\quad\\text{(equal proportions)}$$
+$$p_i = \frac{1}{k} \quad \text{(equal proportions)}$$
 
 The expected proportion is a probability; the expected frequency is a
 count obtained by multiplying the proportion by the total sample size.
@@ -885,7 +885,7 @@ result$expected
 ## Quick reference: Chi-square decisions
 
 | Problem | Degrees of freedom | Key calculation |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Sample variance statistic | $n-1$ | $(n-1)s^2/\sigma^2$ |
 | Goodness of fit | $k-1$ | Expected counts = $np_i$ |
 | Association | $(r-1)(c-1)$ | Expected counts = row total times column total divided by grand total |
@@ -898,7 +898,7 @@ evidence against the null hypothesis.
 -   Fail to reject $H_0$ if $p>\alpha$ or $\chi^2<\chi^2_\alpha$.
 
 | Decision | Conclusion wording |
-|----|----|
+|------------------------------------|------------------------------------|
 | Reject | There is sufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
 | Fail to reject | There is insufficient evidence at the specified significance level to conclude \[alternative hypothesis in context\]. |
 

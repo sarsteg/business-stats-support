@@ -21,14 +21,14 @@ Use this guide to identify the appropriate method, enter the information from a 
 A point estimate is a single sample statistic used to estimate a population parameter. A confidence interval gives a range of plausible values for that parameter.
 
 | Population parameter | Point estimate |
-|----------------------------|------------------------------------|
+|----|----|
 | Mean ($\mu$) | Sample mean ($\bar{x}$) |
 | Proportion ($p$) | Sample proportion ($\hat{p}=x/n$) |
 | Variance ($\sigma^2$) | Sample variance ($s^2$) |
 | Standard deviation ($\sigma$) | Sample standard deviation ($s$), commonly used |
 
 | What is being requested? | Method |
-|--------------------------------|------------------------------------|
+|----|----|
 | A single estimate | Point estimate |
 | An interval for a mean, population SD known | z-confidence interval |
 | An interval for a mean, population SD unknown | t-confidence interval |
@@ -44,7 +44,7 @@ A point estimate is a single sample statistic used to estimate a population para
 The total area under a probability distribution is 1. By default, `qnorm()` and `qt()` take the cumulative area to the **left** of the requested value. For a right-tail area, subtract that area from 1. A small right-tail area corresponds to a positive z- or t-value, and a small left-tail area corresponds to a negative value.
 
 | Given information | z-value | t-value |
-|---------------------|------------------------|------------------------|
+|----|----|----|
 | Left-tail area | `qnorm(area)` | `qt(area, df)` |
 | Right-tail area | `qnorm(1 - area)` | `qt(1 - area, df)` |
 | Central confidence level | `qnorm((1 + conf_level)/2)` | `qt((1 + conf_level)/2, df)` |
